@@ -305,12 +305,36 @@
   }
 }
 
+.tips {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tips li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40em;
+}
+
+.tips img {
+  height: 3rem;
+  object-fit: contain;
+}
+
+@media (min-width: 64rem) {
+  .tips {
+    grid-column: 2;
+  }
+}
+
 /* Upgrades */
 
 .upgrades {
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
   padding-top: 2rem;
-  border-top: 0.2rem solid var(--tile-gold);
+  border-top: 0.15rem solid currentcolor;
 }
 
 .upgrades ul {
@@ -335,7 +359,7 @@
 }
 
 .upgrades svg {
-  fill: var(--tile-gold);
+  fill: currentcolor;
 }
 
 @media (min-width: 48rem) {

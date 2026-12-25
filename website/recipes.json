@@ -6,6 +6,7 @@
     "milk": {"name": "Milk", "source": "item-milk"},
     "flour": {"name": "Flour", "source": "item-flour"},
     "sugar": {"name": "Sugar", "source": "item-sugar"},
+    "butter": {"name": "Butter", "source": "item-butter"},
     "strawberry": {"name": "Strawberry", "source": "item-strawberry"},
     "strawberry-sliced": {"name": "Sliced strawberries", "source": "item-sliced-strawberries"},
     "hazelnuts": {"name": "Hazelnuts", "source": "item-hazelnuts"},
@@ -45,13 +46,29 @@
     "sheet-raw": {"name": "Raw ladyfingers", "source": "item-tiramisu-savoiardi-sheet-raw"},
     "sheet-baked": {"name": "Baked ladyfingers", "source": "item-tiramisu-savoiardi-sheet-baked"},
 
+    "dough-flour": {"name": "Flour", "source": "item-cornetto-dough-1"},
+    "dough-flour-butter": {"name": "Flour and butter", "source": "item-cornetto-dough-2"},
+    "dough-flour-butter-egg": {"name": "Flour, butter and egg", "source": "item-cornetto-dough-3"},
+    "dough": {"name": "Dough", "source": "item-cornetto-dough"},
+    "cornetti-shaped": {"name": "Shaped cornetti", "source": "item-cornetto-shaped"},
+    "parchment": {"name": "Parchment paper", "source": "item-cornetto-parchment"},
+    "parchment-used": {"name": "Used paper", "source": "item-cornetto-used-parchment"},
+    "cornetti-raw": {"name": "Raw cornetti", "source": "item-cornetto-raw"},
+    "cornetti-baked": {"name": "Baked cornetti", "source": "item-cornetto-batch"},
+    "cornetti-left1": {"name": "One cornetto on paper", "source": "item-cornetto-batch-left1"},
+    "cornetti-burned": {"name": "Burned cornetti", "source": "item-cornetto-burned"},
+    "cornetto": {"name": "Cornetto", "source": "item-cornetto-plated"},
+    "cornetto-hazelnut": {"name": "Cornetto alla Nocciola", "source": "item-cornetto-hazelnut-plated"},
+
     "counter": {"name": "Counter", "source": "appliance-counter"},
     "hob": {"name": "Hob", "source": "appliance-hob"},
     "espresso-machine": {"name": "Espresso Machine", "source": "appliance-espresso-machine", "light": 55},
     "fridge": {"name": "Cafe Fridge", "source": "appliance-cafe-cafe-fridge"},
     "blast-chiller": {"name": "Blast Chiller", "source": "appliance-cafe-blast-chiller"},
     "dish-stand": {"name": "Tiramisu Dish", "source": "appliance-cafe-tiramisu-dish"},
-    "large-dish-stand": {"name": "Large Tiramisu Dish", "source": "appliance-cafe-large-tiramisu-dish"}
+    "large-dish-stand": {"name": "Large Tiramisu Dish", "source": "appliance-cafe-large-tiramisu-dish"},
+    "parchment-roll": {"name": "Parchment Roll", "source": "appliance-cafe-parchment-roll"},
+    "silpat-stand": {"name": "Silpat Stand", "source": "appliance-cafe-silpat-stand"}
   },
   "groups": [
     {
@@ -121,6 +138,43 @@
       "upgrades": [
         {"from": "dish-stand", "to": "large-dish-stand", "text": "8 slices in place of 4"},
         {"from": "fridge", "to": "blast-chiller", "text": "Chills a tiramisu in 6.7 seconds in place of 13.3"}
+      ]
+    },
+    {
+      "id": "cornetto",
+      "wall": "ochre",
+      "title": "Cornetto",
+      "intro": "Cornetti are for the morning. With this card, guests order tiramisu only in the afternoon and evening.",
+      "recipes": [
+        {
+          "name": "Cornetto",
+          "dish": "cornetto",
+          "facts": ["Card: needs Tiramisu", "2 cornetti for 5 coins each", "Only in the morning"],
+          "steps": [
+            {"do": "grab", "in": ["flour", "butter", "egg-cracked", "sugar"], "first": "dough-flour", "stages": ["dough-flour-butter", "dough-flour-butter-egg"], "out": "dough", "text": "Put all four together. The order is not important."},
+            {"do": "act", "seconds": 2.3, "on": "counter", "in": ["dough"], "out": "cornetti-shaped", "text": "Knead the dough into two cornetti."},
+            {"do": "grab", "start": "parchment", "in": ["cornetti-shaped"], "out": "cornetti-raw", "text": "Put them on parchment paper."},
+            {"do": "wait", "seconds": 3.5, "burns": 9, "on": "hob", "in": ["cornetti-raw"], "out": "cornetti-baked", "text": "Bake them on a hob or in an oven."},
+            {"do": "act", "start": "cornetti-baked", "left": "cornetti-left1", "in": ["plate"], "out": "cornetto", "text": "Take one cornetto, and put it on a plate. Then take the other one."}
+          ],
+          "tips": [
+            {"thing": "parchment-used", "text": "Put the used paper into the bin. You can also burn it on a hob, but that can start a fire."},
+            {"thing": "cornetti-burned", "text": "Nothing burns on a Safety Hob. A Danger Hob or an oven bakes and burns two times as fast."}
+          ]
+        },
+        {
+          "name": "Cornetto alla Nocciola",
+          "dish": "cornetto-hazelnut",
+          "facts": ["Card: needs Cornetto", "6 coins each", "Only in the morning"],
+          "steps": [
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["hazelnuts"], "out": "hazelnuts-chopped", "text": "Chop the hazelnuts."},
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["hazelnuts-chopped"], "out": "hazelnut-butter", "text": "Knead them."},
+            {"do": "grab", "start": "cornetto", "in": ["hazelnut-butter"], "out": "cornetto-hazelnut", "text": "Fill a baked cornetto, with or without a plate."}
+          ]
+        }
+      ],
+      "upgrades": [
+        {"from": "parchment-roll", "to": "silpat-stand", "text": "A mat that you can use again and again, so there is no used paper"}
       ]
     }
   ]

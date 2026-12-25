@@ -223,6 +223,12 @@ main:focus {
   margin-right: auto;
 }
 
+@media (max-width: 52rem) {
+  .fascia .wide {
+    display: none;
+  }
+}
+
 .fascia a:hover {
   text-decoration: underline;
 }
@@ -360,6 +366,7 @@ a.plate:hover {
 .awning {
   --flap: calc(100vw / var(--flaps));
   position: relative;
+  overflow-x: clip;
   z-index: 2;
   filter: drop-shadow(0 0.6rem 0.5rem var(--shade));
 }

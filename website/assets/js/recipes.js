@@ -24,7 +24,8 @@ function animate(step) {
   const hold = (element, opacity, from, to) => move(element, [{ opacity }, { opacity }], from, to - from, "linear");
 
   const landings = things.map((_, index) => 300 + index * 650 + FLIGHT);
-  const workStart = (landings.at(-1) ?? 300) + 150;
+  // The knife starts while the plate is on its way.
+  const workStart = landings.at(-1) + (isPlate ? -550 : 150);
   const workTime = step.querySelector(".ring") ? WORK : step.dataset.do === "act" ? 700 : 0;
   const done = workStart + workTime;
   const end = done + 1500;
@@ -33,7 +34,7 @@ function animate(step) {
     const target = isPlate ? result : stages[0];
     const [from, to] = [thing.getBoundingClientRect(), target.getBoundingClientRect()];
     const [x, y] = center(to).map((value, axis) => value - center(from)[axis]);
-    const stays = isPlate || !hasStart;
+    const stays = isPlate || (!hasStart && index === 0);
     const size = stays ? Math.min(to.width / from.width, to.height / from.height) : 0.6;
     move(thing, [
       { transform: "none", easing: "ease-out" },
@@ -53,11 +54,12 @@ function animate(step) {
   stages.forEach((stage, index) => {
     hold(stage, 1, shown[index], index + 1 < stages.length ? shown[index + 1] : done);
   });
-  if (hasStart && !isPlate) {
-    landings.forEach((time, index) => {
-      move(stages[Math.min(index + 1, stages.length - 1)], [{ scale: 1 }, { scale: "1.07 0.92" }, { scale: 1 }], time, 200);
-    });
-  }
+  landings.forEach((time, index) => {
+    const stage = stages[Math.min(hasStart ? index + 1 : index, stages.length - 1)];
+    if (!isPlate) {
+      move(stage, [{ scale: 1 }, { scale: "1.07 0.92" }, { scale: 1 }], time, 200);
+    }
+  });
 
   const [worker] = step.dataset.do === "act" ? stages.slice(-1) : all(".place");
   if (workTime) {

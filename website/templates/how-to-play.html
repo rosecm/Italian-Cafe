@@ -33,7 +33,7 @@
 {% if step.left %}
     {{ thing(step.left, "left") }}
 {% endif %}
-{% for name in [step.start or step.in[0]] + step.stages %}
+{% for name in [step.start or step.first or step.in[0]] + step.stages %}
     {{ thing(name, "stage") }}
 {% endfor %}
     {{ thing(step.out, "result", things[step.out].name) }}
@@ -44,7 +44,7 @@
     {{ ring(step.seconds) }}
 {% endif %}
   </div>
-  <p>{{ verb(step.do) }} {{ step.text }}{% if step.burns %} <strong>It burns after {{ step.burns }} more seconds.</strong>{% endif %}</p>
+  <p>{{ verb(step.do) }} {{ step.text }}{% if step.burns %} <strong>They burn after {{ step.burns }} more seconds.</strong>{% endif %}</p>
 </li>
 {%- endmacro %}
 
@@ -100,6 +100,13 @@
             {{ step(item) | indent(12) }}
 {% endfor %}
           </ol>
+{% if recipe.tips %}
+          <ul class="tips">
+{% for tip in recipe.tips %}
+            <li>{{ thing(tip.thing) }} <span>{{ tip.text }}</span></li>
+{% endfor %}
+          </ul>
+{% endif %}
         </article>
 {% endfor %}
         <section class="upgrades" aria-labelledby="{{ group.id }}-upgrades">

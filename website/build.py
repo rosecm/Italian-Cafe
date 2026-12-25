@@ -37,7 +37,7 @@ PAGES = {
 }
 
 # The parts of a recipe step that "recipes.json" can leave out.
-STEP = {"on": None, "start": None, "stages": [], "left": None, "back": None, "seconds": None, "burns": None}
+STEP = {"on": None, "start": None, "first": None, "stages": [], "left": None, "back": None, "seconds": None, "burns": None}
 
 # The letters that scripts/check_text.py permits.
 FONT_LETTERS = "".join(map(chr, [*range(0x20, 0x7F), 0xA9, *range(0xC0, 0x100)]))
@@ -91,6 +91,7 @@ def list_recipes(folder, root):
     for group in data["groups"]:
         for recipe in group["recipes"]:
             recipe["steps"] = [STEP | step for step in recipe["steps"]]
+            recipe.setdefault("tips", [])
     return {"things": things, "groups": data["groups"]}
 
 
