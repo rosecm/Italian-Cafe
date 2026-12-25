@@ -185,6 +185,8 @@ class PageReader(HTMLParser):
             self.headings.append(int(tag[1]))
         if tag == "img" and not {"alt", "width", "height"} <= attributes.keys():
             self.errors.append(f"an image has no alt, width or height: {attributes.get('src')}")
+        if tag == "img" and attributes.get("loading") != "lazy" and attributes.get("fetchpriority") != "high":
+            self.errors.append(f"an image loads too early: {attributes.get('src')}")
         if tag == "video" and not {"width", "height", "muted", "loop"} <= attributes.keys():
             self.errors.append("a clip has no width or height, or it has sound")
         is_link = tag == "a" or attributes.get("rel") == "canonical"

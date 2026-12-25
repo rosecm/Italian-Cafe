@@ -17,7 +17,7 @@
 {% endfor %}
 {% endfor %}
 {% endfor %}
-  <img src="{{ pictures[name].jpg[0].url }}" width="{{ pictures[name].width }}" height="{{ pictures[name].height }}" alt="{{ alt }}" {{ 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"' }}>
+  <img src="{{ pictures[name].jpg[0].url }}" width="{{ pictures[name].width }}" height="{{ pictures[name].height }}" alt="{{ alt }}"{% if first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
 </picture>
 {%- endmacro %}
 
