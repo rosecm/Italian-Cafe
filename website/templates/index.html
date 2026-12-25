@@ -1,0 +1,233 @@
+{% from "media.html" import picture, house %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italian Cafe, a mod for PlateUp!</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2c5a47" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a2b2a" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="{{ site_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site_url }}">
+  <meta property="og:title" content="Italian Cafe, a mod for PlateUp!">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ site_url }}assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A red Vespa on an Italian piazza, below a striped awning with the words Italian Cafe">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/icon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" href="{{ fonts.sign }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ fonts.text }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ css }}">
+  <script type="module" src="{{ js }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="fascia">
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#piazza">Piazza</a></li>
+        <li><a href="#tables">Tables</a></li>
+        <li><a href="#takeout">Takeout</a></li>
+        <li><a href="#deliveries">Deliveries</a></li>
+        <li><a href="#menu">Menu</a></li>
+      </ul>
+    </nav>
+    <button class="time-switch" type="button" hidden>
+      <svg class="to-evening" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6Z"/></svg>
+      <svg class="to-day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
+      <span class="label">Show the evening</span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="shopfront">
+      <h1 class="awning">
+        <span class="unseen">Italian Cafe</span>
+        <span class="valance" aria-hidden="true">{% for letter in "Italian Cafe" %}<span style="--i: {{ loop.index0 }}">{{ letter if letter != " " }}</span>{% endfor %}</span>
+      </h1>
+      <div class="view">
+        {{ picture("hero-day", "A rider on a scooter on the cobblestones of the piazza, in front of stucco houses with shutters and flower boxes", "100vw", evening="hero-evening", first=True) }}
+      </div>
+      <div class="wall ochre lede">
+        <p>A mod for PlateUp! that moves your restaurant to an Italian piazza. Bake cornetti in the morning, serve tiramisu outside, and send the last orders out on a Vespa.</p>
+        <div class="sign">
+          <strong>Coming soon</strong>
+          <span>This is work in progress. There is no download yet.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="wall ochre" id="piazza" aria-labelledby="piazza-title">
+      <div class="inner split">
+        <h2 id="piazza-title">The day starts in the sun and ends under the lamps</h2>
+        <div>
+          <p>The Piazza setting puts your restaurant between stucco houses, a fountain and cobbled streets. During the day, the sunlight turns into dusk, and the lamps, windows and candles light up.</p>
+          <p>This setting changes only the look, so you can use it with all dishes of the game.</p>
+          <button class="time-switch plate" type="button" hidden><span class="label">Show the evening</span></button>
+        </div>
+      </div>
+      <figure class="panorama">
+        {{ picture("piazza-day", "The restaurant from above, with its kitchen and dining room. A fountain and tables with parasols are on the left, and a row of houses is on the right.", "(max-width: 60rem) 60rem, 100vw", evening="piazza-evening") }}
+      </figure>
+      <div class="inner">
+        <p class="steps-lead">Three more settings also change how you play. Each one keeps everything from the one before.</p>
+      </div>
+    </section>
+
+    <section class="wall siena" id="tables" aria-labelledby="tables-title">
+      <div class="inner facade">
+        <div>
+          {{ house(1, "Piazza Dehors") }}
+          <h2 id="tables-title">Seat your guests outside</h2>
+          <p>The patio is a part of the restaurant from day 1. Guests walk in from the street, sit down, order and eat. You reach them through a door and serving hatches.</p>
+          <p>All tables of the game work outdoors, and each one gets a parasol. It opens when guests arrive, so you see at once which tables are taken.</p>
+        </div>
+        <figure class="window">
+          {{ picture("patio-day", "Guests sit at six tables with parasols on the patio, beside the wall of the restaurant", "(max-width: 48rem) 80vw, 25rem", evening="patio-evening") }}
+        </figure>
+      </div>
+    </section>
+
+    <section class="wall travertine" id="takeout" aria-labelledby="takeout-title">
+      <div class="inner">
+        <div class="split">
+          <div>
+            {{ house(2, "Piazza Asporto") }}
+            <h2 id="takeout-title">Hand takeout through the window</h2>
+          </div>
+          <p>Takeout orders arrive at a pickup window, away from the queue at the front door. If you miss an order, you lose the payment, but you do not lose a life.</p>
+        </div>
+        <ol class="strip">
+          <li>
+            {{ picture("pickup-order", "An order for tiramisu waits outside the pickup window, below a green sign with the word Asporto", "(max-width: 48rem) 92vw, 27rem") }}
+            <p>An order waits at the window.</p>
+          </li>
+          <li>
+            {{ picture("pickup-rider", "A chef puts a plate of tiramisu on the counter, and a rider on a red scooter stops at the window", "(max-width: 48rem) 92vw, 27rem") }}
+            <p>Put the dish on the counter. A rider comes for it.</p>
+          </li>
+          <li>
+            {{ picture("pickup-paid", "The rider has the dish, and five coins appear above the counter", "(max-width: 48rem) 92vw, 27rem") }}
+            <p>The rider pays and drives away.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wall shutter" id="deliveries" aria-labelledby="deliveries-title">
+      <div class="inner">
+        <div class="split">
+          <div>
+            {{ house(3, "Piazza Consegna") }}
+            <h2 id="deliveries-title">Drive the Vespa through the old town</h2>
+          </div>
+          <div>
+            <p>Take a finished dish to the Vespa at the front door. The screen splits: one player rides, and the others keep cooking.</p>
+            <p>Find the marked house and collect the price and a tip. A faster ride gets a higher tip. Then bring the dirty plate back.</p>
+            <p class="note">Deliveries need two or more players on the same computer.</p>
+          </div>
+        </div>
+        <figure class="screen">
+          {{ picture("ride-split", "The split screen: the restaurant on the left, and a Vespa in the streets of the old town on the right, with a minimap and the tip", "(max-width: 82rem) 96vw, 80rem") }}
+        </figure>
+        <div class="rides">
+          <article>
+            {{ picture("ride-free", "Free Ride: the Vespa on a wide street between gardens, with a minimap of the town", "(max-width: 48rem) 92vw, 20rem") }}
+            <div>
+              <h3>Free Ride</h3>
+              <p>Find your own way with the minimap. Each day has a new town with a church, a fountain square and a market.</p>
+              <p>The Vespa slides in fast corners. A clean slide gives you a short boost.</p>
+            </div>
+          </article>
+          <article>
+            {{ picture("ride-alley", "Alley Run: the Vespa leans to one side between market stalls in a narrow street", "(max-width: 48rem) 92vw, 20rem") }}
+            <div>
+              <h3>Alley Run</h3>
+              <p>The Vespa drives forward by itself. Steer around the market stalls, the plants and the other scooters.</p>
+              <p>A near miss gives you a short boost.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wall kitchen" id="menu" aria-labelledby="menu-title">
+      <div class="inner">
+        <div class="split">
+          <h2 id="menu-title">The menu changes with the time of day</h2>
+          <p>You start with tiramisu. Then 16 more cards bring pastries, coffee and gelato, and guests order each one at its own time of day.</p>
+        </div>
+        <div class="day-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="menu">
+          <section class="always">
+            <h3>All day</h3>
+            <ul>
+              <li>Espresso</li>
+            </ul>
+          </section>
+          <section class="morning">
+            <h3>Morning</h3>
+            {{ picture("menu-cornetto", "Two plates with cornetti, one of them with hazelnut filling", "(max-width: 56rem) 92vw, 28rem") }}
+            <ul>
+              <li>Cornetto</li>
+              <li>Cornetto alla Nocciola</li>
+              <li>Cappuccino</li>
+            </ul>
+          </section>
+          <section class="afternoon">
+            <h3>Afternoon and evening</h3>
+            <div>
+              {{ picture("menu-tiramisu", "Slices of tiramisu, plain and with hazelnuts and strawberries", "(max-width: 56rem) 92vw, 46rem") }}
+              <ul>
+                <li>Tiramisu</li>
+                <li>Hazelnut Cream Tiramisu</li>
+                <li>Hazelnut Crunch Tiramisu</li>
+                <li>Strawberry Tiramisu</li>
+                <li>Homemade Savoiardi</li>
+              </ul>
+            </div>
+            <div>
+              {{ picture("menu-gelato", "Paper cups of gelato and sorbetto in different flavours", "(max-width: 56rem) 92vw, 46rem") }}
+              <ul>
+                <li>Gelato al Cioccolato</li>
+                <li>Gelato al Caffe</li>
+                <li>Gelato alla Nocciola</li>
+                <li>Gelato al Gianduia</li>
+                <li>Sorbetto al Limone</li>
+                <li>Sorbetto alla Fragola</li>
+              </ul>
+            </div>
+          </section>
+          <section class="late">
+            <h3>Evening only</h3>
+            {{ picture("menu-coffee", "An espresso with a slice of lemon, and a shakerato in a stemmed glass", "(max-width: 56rem) 92vw, 28rem") }}
+            <ul>
+              <li>Caffe al Limone</li>
+              <li>Caffe Shakerato</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="street">
+    <div class="inner">
+      <p class="soon">Coming soon</p>
+      <div>
+        <p>Italian Cafe is work in progress. The pictures show the present version, and details can still change.</p>
+        <p>Italian Cafe is an independent fan mod. It has no connection to the makers of PlateUp!, and they do not endorse it. The name PlateUp! belongs to its owner.</p>
+        <p class="small">Fonts: Caprasimo (<a href="assets/fonts/Caprasimo-OFL.txt">licence</a>) and Rosario (<a href="assets/fonts/Rosario-OFL.txt">licence</a>).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

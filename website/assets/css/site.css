@@ -1,0 +1,726 @@
+/* The page has a day look and an evening look, as the piazza of the mod. The evening look is the dark theme.
+   site.js adds data-time to the root when the visitor uses the switch. */
+
+@font-face {
+  font-family: "Caprasimo";
+  src: url("../fonts/Caprasimo-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("../fonts/Rosario-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Day */
+  --ochre: #e5a53f;
+  --siena: #a43c23;
+  --travertine: #e4d2ae;
+  --shutter: #2c5a47;
+  --kitchen: #f3e6c8;
+  --cobble: #5b5f6b;
+  --ink: #2b1610;
+  --cream: #fff0d2;
+  --awning: #bf3b20;
+  --cloth: #fbe6c1;
+  --on-cloth: #9c2d17;
+  --frame: #e4d2ae;
+  --louvre: #3f7058;
+  --louvre-gap: #1f4234;
+  --bar-early: #ffd84d;
+  --bar-late: #10142e;
+  --tile-blue: #2b4c92;
+  --tile-gold: #d9962b;
+  --on-light: var(--ink);
+  --shade: rgb(43 22 16 / 0.35);
+}
+
+:root[data-time="day"] {
+  color-scheme: light;
+}
+
+:root[data-time="evening"] {
+  color-scheme: dark;
+}
+
+@supports (color: light-dark(red, red)) {
+  :root {
+    --ochre: light-dark(#e5a53f, #6b3f1c);
+    --siena: light-dark(#a43c23, #55211a);
+    --travertine: light-dark(#e4d2ae, #453a47);
+    --shutter: light-dark(#2c5a47, #1a2b2a);
+    --kitchen: light-dark(#f3e6c8, #2b2f45);
+    --cobble: light-dark(#5b5f6b, #232838);
+    --awning: light-dark(#bf3b20, #742519);
+    --cloth: light-dark(#fbe6c1, #c7a583);
+    --on-cloth: light-dark(#9c2d17, #55180f);
+    --frame: light-dark(#e4d2ae, #7b6a68);
+    --louvre: light-dark(#3f7058, #2c453c);
+    --louvre-gap: light-dark(#1f4234, #17261f);
+    --tile-blue: light-dark(#2b4c92, #6f8fd6);
+    --on-light: light-dark(#2b1610, #ffe6bb);
+    --shade: light-dark(rgb(43 22 16 / 0.35), rgb(5 8 25 / 0.6));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 4rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--cobble);
+  color: var(--on-light);
+  font: 400 1.1875rem/1.55 "Rosario", "Gill Sans", "Trebuchet MS", sans-serif;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h2,
+h3,
+.soon,
+.sign strong {
+  font-family: "Caprasimo", "Cooper Black", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.9rem);
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 0.85em;
+}
+
+picture,
+img {
+  display: block;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 20;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--cream);
+  translate: 0 -110%;
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
+/* The green board above the awning */
+
+.fascia {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem clamp(0.5rem, 2vw, 1.75rem);
+  background: var(--shutter);
+  color: var(--cream);
+  font-size: 1.0625rem;
+}
+
+/* With large text or on a small screen, the board needs too much space to stay in view. */
+@media (min-width: 23rem) and (min-height: 30rem) {
+  .fascia {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.fascia ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.fascia a {
+  display: block;
+  padding: 0.55rem clamp(0.35rem, 1.1vw, 0.8rem);
+  text-decoration: none;
+}
+
+.fascia a:hover {
+  text-decoration: underline;
+}
+
+.time-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.time-switch[hidden] {
+  display: none;
+}
+
+.time-switch:hover .label {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.time-switch svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: #ffd84d;
+  stroke: #ffd84d;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.time-switch .to-day,
+.is-evening .time-switch .to-evening {
+  display: none;
+}
+
+.is-evening .time-switch .to-day {
+  display: block;
+}
+
+.time-switch.plate {
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.25rem;
+  background: var(--shutter);
+  color: var(--cream);
+}
+
+@media (max-width: 40rem) {
+  .fascia {
+    font-size: 0.9375rem;
+  }
+
+  .fascia .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The awning. Its valance has the name of the mod, with one letter on each flap. */
+
+.shopfront {
+  display: flex;
+  flex-direction: column;
+  min-height: min(calc(100svh - 3.25rem), 64rem);
+}
+
+.awning {
+  --flap: calc(100vw / 12);
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0.6rem 0.5rem var(--shade));
+}
+
+.awning::before {
+  content: "";
+  display: block;
+  height: clamp(1.5rem, 5vw, 4.5rem);
+  background:
+    linear-gradient(rgb(0 0 0 / 0.28), transparent 65%, rgb(0 0 0 / 0.12)),
+    repeating-linear-gradient(90deg, var(--awning) 0 calc(100% / 12), var(--cloth) 0 calc(100% / 6));
+}
+
+.valance {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin-bottom: calc(var(--flap) * -0.95);
+}
+
+.valance span {
+  display: grid;
+  place-items: center;
+  height: calc(var(--flap) * 0.95);
+  padding-bottom: 0.08em;
+  border-radius: 0 0 50% 50% / 0 0 42% 42%;
+  background: var(--awning);
+  color: var(--cream);
+  font: 400 min(calc(var(--flap) * 0.86), 9rem) / 1 "Caprasimo", "Cooper Black", Georgia, serif;
+  transform-origin: top;
+}
+
+.valance span:nth-child(even) {
+  background: var(--cloth);
+  color: var(--on-cloth);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .valance span {
+    animation: breeze 1.4s calc(var(--i) * 55ms) ease-out backwards;
+  }
+}
+
+@keyframes breeze {
+  0% { transform: perspective(30rem) rotateX(0deg); }
+  25% { transform: perspective(30rem) rotateX(-42deg); }
+  55% { transform: perspective(30rem) rotateX(14deg); }
+  80% { transform: perspective(30rem) rotateX(-6deg); }
+  100% { transform: perspective(30rem) rotateX(0deg); }
+}
+
+.view {
+  position: relative;
+  flex: 1 1 20rem;
+  min-height: 62vw;
+}
+
+@media (min-width: 40rem) {
+  .view {
+    min-height: 22rem;
+  }
+}
+
+.view img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+/* The walls. Each section is a different house. */
+
+.wall,
+.street {
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3.5rem);
+}
+
+.ochre { background: var(--ochre); }
+.travertine { background: var(--travertine); }
+.siena { background: var(--siena); color: var(--cream); }
+.shutter { background: var(--shutter); color: var(--cream); }
+.street { background: var(--cobble); color: var(--cream); }
+
+.inner {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.split {
+  display: grid;
+  gap: 1.25rem clamp(2rem, 6vw, 6rem);
+}
+
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+}
+
+.split p,
+.facade p {
+  max-width: 34em;
+}
+
+.lede {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: 1.75rem 0;
+}
+
+.lede p {
+  max-width: 30em;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.sign {
+  position: relative;
+  z-index: 1;
+  padding: 1.1rem 1.5rem 1.25rem;
+  background: var(--shutter);
+  color: var(--cream);
+  box-shadow: inset 0 0 0 0.3rem var(--shutter), inset 0 0 0 0.42rem var(--cream), 0 0.5rem 1rem var(--shade);
+}
+
+.sign strong {
+  display: block;
+  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+}
+
+.sign span {
+  display: block;
+  margin-top: 0.35rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 56rem) {
+  .lede {
+    grid-template-columns: 1fr minmax(20rem, 26rem);
+    align-items: start;
+    padding-inline: max(clamp(1rem, 4vw, 3.5rem), calc((100vw - 80rem) / 2));
+  }
+
+  /* The sign hangs in front of the picture. */
+  .sign {
+    margin-top: -5.5rem;
+    padding: 1.6rem 2rem 1.75rem;
+  }
+}
+
+.panorama {
+  margin: clamp(2.5rem, 5vw, 4rem) calc(clamp(1rem, 4vw, 3.5rem) * -1);
+  border-block: 0.6rem solid var(--frame);
+}
+
+/* On a small screen, show the side with the fountain. */
+@media (max-width: 60rem) {
+  .panorama img {
+    height: 19rem;
+    object-fit: cover;
+    object-position: 0 50%;
+  }
+}
+
+.steps-lead {
+  max-width: 24em;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.35;
+}
+
+/* The number of a house: a glazed tile beside the door */
+
+.house {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.house-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border: 0.22rem solid #2b4c92;
+  outline: 0.3rem solid #f8f1df;
+  background: #f8f1df;
+  color: #2b4c92;
+  font: 400 1.9rem/1 "Caprasimo", "Cooper Black", Georgia, serif;
+}
+
+/* The window with open shutters */
+
+.facade {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.facade h2 {
+  margin-bottom: 1.5rem;
+}
+
+.window {
+  --leaf: clamp(1.75rem, 8vw, 6.5rem);
+  justify-self: center;
+  position: relative;
+  width: min(100% - 2 * var(--leaf), 25rem);
+  border: 0.7rem solid var(--frame);
+  border-bottom-width: 1.3rem;
+}
+
+.window::before,
+.window::after {
+  content: "";
+  position: absolute;
+  inset-block: -0.2rem -0.3rem;
+  width: var(--leaf);
+  border: 0.45rem solid var(--louvre);
+  background: repeating-linear-gradient(var(--louvre) 0 0.55rem, var(--louvre-gap) 0.55rem 0.8rem);
+  box-shadow: 0 0.4rem 0.8rem var(--shade);
+}
+
+.window::before { right: calc(100% + 0.7rem); }
+.window::after { left: calc(100% + 0.7rem); }
+
+@media (min-width: 56rem) {
+  .facade {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+  }
+}
+
+/* The three steps of a takeout order */
+
+.strip {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.strip p {
+  margin-top: 0.75rem;
+  max-width: 24em;
+}
+
+@media (min-width: 48rem) {
+  .strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .strip p {
+    padding-right: 1.5rem;
+  }
+}
+
+/* Deliveries */
+
+.screen {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.note {
+  font-weight: 700;
+}
+
+.rides {
+  display: grid;
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.rides h3 {
+  margin: 1.25rem 0 0.6rem;
+}
+
+@media (min-width: 48rem) {
+  .rides {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .rides article {
+    display: grid;
+    grid-template-columns: 11fr 9fr;
+    gap: 1.75rem;
+    align-items: end;
+  }
+}
+
+/* The menu on the tiles of the kitchen */
+
+.kitchen {
+  padding-top: 0;
+  background: var(--kitchen);
+}
+
+.kitchen::before {
+  content: "";
+  display: block;
+  height: 3rem;
+  margin: 0 calc(clamp(1rem, 4vw, 3.5rem) * -1) clamp(3rem, 7vw, 6rem);
+  background: #f8f1df url("../img/frieze.svg") 50% 0 / auto 100%;
+}
+
+.day-bar {
+  display: none;
+}
+
+.menu {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.menu ul {
+  font-size: 1.25rem;
+}
+
+.menu li {
+  padding-block: 0.15rem;
+}
+
+.menu img {
+  height: 7rem;
+  margin-block: 0.9rem 0.75rem;
+  object-fit: cover;
+}
+
+.menu .late img {
+  height: auto;
+}
+
+.afternoon div + div {
+  margin-top: 1.75rem;
+}
+
+/* The columns have the widths of the day bar: 37 % of the day is the morning, and the evening starts at 65 %. */
+@media (min-width: 56rem) {
+  .day-bar {
+    display: grid;
+    grid-template-columns: 37fr 28fr 35fr;
+    height: 1.25rem;
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    background: linear-gradient(90deg, var(--bar-early), #f0913a 65%, #3a4a86);
+  }
+
+  .day-bar span + span {
+    border-left: 0.25rem solid var(--kitchen);
+  }
+
+  .menu {
+    grid-template-columns: 37fr 28fr 35fr;
+    gap: 2.25rem 0;
+    margin-top: 1.25rem;
+  }
+
+  .menu section:not(.late) > *,
+  .afternoon div:first-of-type {
+    margin-right: 1.5rem;
+  }
+
+  .always {
+    grid-area: 1 / 1 / auto / -1;
+    display: flex;
+    align-items: baseline;
+    padding-bottom: 1rem;
+    border-bottom: 0.2rem solid var(--tile-gold);
+  }
+
+  .morning { grid-area: 2 / 1; }
+  .afternoon { grid-area: 2 / 2 / auto / span 2; }
+  .late { grid-area: 3 / 3; }
+
+  .afternoon {
+    display: grid;
+    grid-template-columns: 28fr 35fr;
+  }
+
+  .afternoon h3 {
+    grid-column: 1 / -1;
+  }
+
+  .menu .afternoon div + div {
+    margin: 0;
+  }
+}
+
+/* The street at the end of the page */
+
+.street .inner {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.soon {
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+  color: #ffd98a;
+}
+
+.small {
+  font-size: 1rem;
+}
+
+@media (min-width: 56rem) {
+  .street .inner {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+/* The change from day to evening */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.9s;
+}
+
+@media print {
+  .fascia,
+  .skip {
+    display: none;
+  }
+}

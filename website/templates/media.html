@@ -1,0 +1,21 @@
+{# A picture. "evening" is the name of a second picture for the evening look of the page. It must have the same size. #}
+{% macro srcset(picture, type) -%}
+{% for file in picture[type] %}{{ file.url }} {{ file.width }}w{{ ", " if not loop.last }}{% endfor %}
+{%- endmacro %}
+
+{% macro picture(name, alt, sizes, evening=None, first=False) -%}
+{% set day = pictures[name] -%}
+<picture>
+{% if evening %}
+  <source media="(prefers-color-scheme: dark)" data-evening type="image/avif" srcset="{{ srcset(pictures[evening], 'avif') }}" sizes="{{ sizes }}">
+  <source media="(prefers-color-scheme: dark)" data-evening type="image/jpeg" srcset="{{ srcset(pictures[evening], 'jpg') }}" sizes="{{ sizes }}">
+{% endif %}
+  <source type="image/avif" srcset="{{ srcset(day, 'avif') }}" sizes="{{ sizes }}">
+  <img src="{{ day.jpg[0].url }}" width="{{ day.width }}" height="{{ day.height }}" alt="{{ alt }}" {{ 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"' }}>
+</picture>
+{%- endmacro %}
+
+{# The number tile of a house. The number shows the order of the settings, because each one adds to the one before. #}
+{% macro house(number, setting) -%}
+<p class="house"><span class="house-number">{{ number }}</span> <span>Setting: <strong>{{ setting }}</strong></span></p>
+{%- endmacro %}

@@ -1,0 +1,18 @@
+{
+  "hero-day": {"widths": [640, 960, 1280]},
+  "hero-evening": {"widths": [640, 960, 1280]},
+  "piazza-day": {"crop": [0, 85, 2150, 775], "widths": [960, 1440, 2150]},
+  "piazza-evening": {"crop": [0, 85, 2150, 775], "widths": [960, 1440, 2150]},
+  "patio-day": {"crop": [30, 95, 640, 1010], "widths": [400, 610]},
+  "patio-evening": {"crop": [30, 95, 640, 1010], "widths": [400, 610]},
+  "pickup-order": {"crop": [280, 200, 920, 627], "widths": [400, 640]},
+  "pickup-rider": {"crop": [280, 200, 920, 627], "widths": [400, 640]},
+  "pickup-paid": {"crop": [280, 200, 920, 627], "widths": [400, 640]},
+  "ride-split": {"crop": [0, 110, 1920, 1012], "widths": [640, 1280, 1920]},
+  "ride-free": {"source": "ride-split", "crop": [1311, 121, 1907, 1015], "widths": [400, 596]},
+  "ride-alley": {"crop": [1311, 121, 1907, 1015], "widths": [400, 596]},
+  "menu-cornetto": {"crop": [700, 340, 1280, 500], "widths": [580]},
+  "menu-tiramisu": {"crop": [20, 336, 1260, 500], "widths": [640, 1240]},
+  "menu-gelato": {"crop": [115, 310, 1190, 430], "widths": [640, 1075]},
+  "menu-coffee": {"crop": [770, 344, 1280, 552], "widths": [510]}
+}
