@@ -223,7 +223,7 @@ main:focus {
   margin-right: auto;
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 56rem) {
   .fascia .wide {
     display: none;
   }
@@ -311,7 +311,7 @@ a.plate:hover {
   text-decoration: underline;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 49rem) {
   .fascia {
     gap: 0;
     padding-inline: 0.5rem 0.25rem;
@@ -319,7 +319,7 @@ a.plate:hover {
   }
 
   .fascia a {
-    padding-inline: 0.2rem;
+    padding-inline: max(0.2rem, 2vw - 0.3rem);
   }
 
   .fascia button {
