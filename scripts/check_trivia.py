@@ -23,7 +23,7 @@ FOLDER = Path(__file__).resolve().parent.parent / "trivia" / "questions"
 
 TOPICS = (
     "die-hard", "home-alone", "christmas-movies", "christmas-traditions", "italy", "food",
-    "places", "history", "science", "music", "animals", "movies-tv",
+    "places", "history", "science", "music", "animals", "movies-tv", "video-games",
 )
 LEVELS = ("easy", "medium", "hard")
 KEYS = {"id", "topic", "level", "q", "a", "w", "fact"}
