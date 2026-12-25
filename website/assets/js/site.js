@@ -45,7 +45,9 @@ function refreshClips() {
     video.classList.toggle("is-shown", fitsTime(video) && startedClips.has(video));
   }
   clipSwitch.classList.toggle("is-playing", isPlaying());
-  clipSwitch.querySelector(".label").textContent = isPlaying() ? "Pause the clips" : "Play the clips";
+  clipSwitch.querySelector(".label").textContent = `${isPlaying() ? "Pause" : "Play"} the ${clipSwitch.dataset.moving}`;
+  root.classList.toggle("is-moving", isPlaying());
+  root.dispatchEvent(new Event("movingchange"));
 }
 
 // The pictures and the text of the first screen are more important, so the clips wait until the page is complete.

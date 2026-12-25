@@ -26,10 +26,18 @@ ROOT = HERE.parent
 OUTPUT = ROOT / "_site"
 
 SITE_URL = "https://rosecm.github.io/Italian-Cafe/"
-DESCRIPTION = (
-    "A mod for PlateUp! that moves your restaurant to an Italian piazza, with tables outside, "
-    "takeout and deliveries by Vespa. Coming soon."
-)
+
+# Each page has its own folder and template. The description is for search engines and link previews.
+PAGES = {
+    "": ("index.html", (
+        "A mod for PlateUp! that moves your restaurant to an Italian piazza, with tables outside, "
+        "takeout and deliveries by Vespa. Coming soon.")),
+    "how-to-play/": ("how-to-play.html", (
+        "See how to make the dishes of Italian Cafe, a mod for PlateUp!, step by step with moving pictures.")),
+}
+
+# The parts of a recipe step that "recipes.json" can leave out.
+STEP = {"on": None, "start": None, "stages": [], "left": None, "back": None, "seconds": None, "burns": None}
 
 # The letters that scripts/check_text.py permits.
 FONT_LETTERS = "".join(map(chr, [*range(0x20, 0x7F), 0xA9, *range(0xC0, 0x100)]))
@@ -46,7 +54,7 @@ def build_fonts(source, target):
         subset.save_font(font, target / f"{path.stem}.woff2", options)
 
 
-def list_pictures(folder):
+def list_pictures(folder, root):
     """Returns the files of each picture. "pictures.json" has the names, and make_pictures.py makes the files."""
     pictures = {}
     for name, spec in json.loads((HERE / "pictures.json").read_text(encoding="utf-8")).items():
@@ -55,7 +63,7 @@ def list_pictures(folder):
         for type_ in ("avif", "jpg"):
             paths = folder.glob(f"{name}-[0-9]*.{type_}")
             widths = sorted(int(path.stem.rpartition("-")[2]) for path in paths)
-            files[type_] = [{"url": f"assets/img/{name}-{width}.{type_}", "width": width} for width in widths]
+            files[type_] = [{"url": f"{root}assets/img/{name}-{width}.{type_}", "width": width} for width in widths]
         if [file["width"] for file in files["avif"]] != sorted(spec["widths"]) or len(files["jpg"]) != 1:
             raise ValueError(f"The files of the picture {name} are not complete. Run make_pictures.py.")
         width, height = jpeg_size(folder / f"{name}-{files['jpg'][0]['width']}.jpg")
@@ -63,13 +71,35 @@ def list_pictures(folder):
     return pictures
 
 
-def list_clips():
+def list_clips(root):
     """Returns the files of each clip. "clips.json" has the names, and make_clips.py makes the files."""
     clips = {}
     for name, spec in json.loads((HERE / "clips.json").read_text(encoding="utf-8")).items():
-        webm = [{"url": f"assets/clips/{name}-{width}.webm", "width": width} for width in sorted(spec["widths"])]
-        clips[name] = {"webm": webm, "mp4": f"assets/clips/{name}.mp4"}
+        webm = [{"url": f"{root}assets/clips/{name}-{width}.webm", "width": width} for width in sorted(spec["widths"])]
+        clips[name] = {"webm": webm, "mp4": f"{root}assets/clips/{name}.mp4"}
     return clips
+
+
+def list_recipes(folder, root):
+    """Returns the groups of recipes with the picture of each thing. make_things.py makes the pictures."""
+    data = json.loads((HERE / "recipes.json").read_text(encoding="utf-8"))
+    things = {}
+    for name, thing in data["things"].items():
+        width, height = webp_size(folder / f"{name}.webp")
+        things[name] = {"name": thing["name"], "url": f"{root}assets/img/things/{name}.webp",
+                        "width": width, "height": height}
+    for group in data["groups"]:
+        for recipe in group["recipes"]:
+            recipe["steps"] = [STEP | step for step in recipe["steps"]]
+    return {"things": things, "groups": data["groups"]}
+
+
+def webp_size(path):
+    """Reads the size from a WebP file with transparent parts. Such a file starts with a "VP8X" block."""
+    data = path.read_bytes()
+    if data[12:16] != b"VP8X":
+        raise ValueError(f"{path.name} is not a WebP file with transparent parts")
+    return tuple(int.from_bytes(data[start:start + 3], "little") + 1 for start in (24, 27))
 
 
 def jpeg_size(path):
@@ -84,27 +114,35 @@ def jpeg_size(path):
     raise ValueError(f"{path.name} is not a JPEG file")
 
 
+def not_for_site(folder, names):
+    """The site uses smaller font files. Only the README shows the WebP pictures beside the clips."""
+    return [name for name in names if name.endswith(".ttf") or Path(folder).name == "clips" and name.endswith(".webp")]
+
+
 def build(output):
-    shutil.copytree(HERE / "assets", output / "assets", ignore=shutil.ignore_patterns("*.ttf", "*.webp"))
+    shutil.copytree(HERE / "assets", output / "assets", ignore=not_for_site)
     build_fonts(HERE / "assets" / "fonts", output / "assets" / "fonts")
+    for folder, (template, description) in PAGES.items():
+        page = render(output, template, "../" * folder.count("/"), page_url=SITE_URL + folder, description=description)
+        (output / folder).mkdir(exist_ok=True)
+        (output / folder / "index.html").write_text(page.lstrip(), encoding="utf-8", newline="\n")
+
+
+def render(output, template, root, **values):
+    """Returns the HTML of a page. "root" is the way from the page to the first page of the site."""
 
     def versioned(url):
         """A browser keeps old files for some time. A new version gets a new address."""
-        return f"{url}?v={hashlib.sha256((output / url).read_bytes()).hexdigest()[:8]}"
+        return f"{root}{url}?v={hashlib.sha256((output / url).read_bytes()).hexdigest()[:8]}"
 
     environment = Environment(
         loader=FileSystemLoader(HERE / "templates"), undefined=StrictUndefined, autoescape=True,
         trim_blocks=True, lstrip_blocks=True)
-    environment.globals["pictures"] = list_pictures(HERE / "assets" / "img")
-    environment.globals["clips"] = list_clips()
-    page = environment.get_template("index.html").render(
-        site_url=SITE_URL,
-        description=DESCRIPTION,
-        css=versioned("assets/css/site.css"),
-        js=versioned("assets/js/site.js"),
-        fonts={"sign": "assets/fonts/Caprasimo-Regular.woff2", "text": "assets/fonts/Rosario-Variable.woff2"},
-    )
-    (output / "index.html").write_text(page.lstrip(), encoding="utf-8", newline="\n")
+    images = HERE / "assets" / "img"
+    environment.globals.update(
+        site_url=SITE_URL, root=root, versioned=versioned, pictures=list_pictures(images, root),
+        clips=list_clips(root), recipes=list_recipes(images / "things", root))
+    return environment.get_template(template).render(values)
 
 
 def build_trivia(output):
@@ -132,7 +170,8 @@ class PageReader(HTMLParser):
 
     def __init__(self):
         super().__init__()
-        self.ids, self.files, self.links, self.headings, self.errors = set(), [], [], [], []
+        self.ids, self.files, self.site_files = set(), [], []
+        self.links, self.headings, self.errors = [], [], []
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
@@ -152,23 +191,31 @@ class PageReader(HTMLParser):
                 (self.links if is_link else self.files).append(attributes[key])
         self.files += [part.split()[0] for part in attributes.get("srcset", "").split(",") if part.strip()]
         if attributes.get("property") == "og:image":
-            self.files.append(attributes["content"].removeprefix(SITE_URL))
+            self.site_files.append(attributes["content"].removeprefix(SITE_URL))
 
 
-def check_page(output):
-    """Returns the problems of the built page: missing files, requests to other hosts, and wrong headings."""
+def check_page(output, name):
+    """Returns the problems of a built page: missing files, requests to other hosts, and wrong headings."""
     page = PageReader()
-    page.feed((output / "index.html").read_text(encoding="utf-8"))
+    page.feed((output / name / "index.html").read_text(encoding="utf-8"))
     errors = page.errors
 
     def check_file(url, folder):
         parts = urlsplit(url)
         if parts.scheme or parts.netloc or url.startswith("/"):
             errors.append(f"the address is not relative: {url}")
-        elif not (folder / unquote(parts.path)).is_file():
+            return
+        file = folder / unquote(parts.path)
+        if file.is_dir():
+            file /= "index.html"
+        if not file.is_file():
             errors.append(f"the file does not exist: {url}")
+        elif parts.fragment and f'id="{parts.fragment}"' not in file.read_text(encoding="utf-8"):
+            errors.append(f"the link has no target: {url}")
 
     for url in page.files:
+        check_file(url, output / name)
+    for url in page.site_files:
         check_file(url, output)
     for path in output.rglob("*.css"):
         for url in re.findall(r"url\([\"']?([^\"')]+)", path.read_text(encoding="utf-8")):
@@ -178,7 +225,7 @@ def check_page(output):
             if url[1:] not in page.ids:
                 errors.append(f"the link has no target: {url}")
         elif not url.startswith("https://"):
-            check_file(url, output)
+            check_file(url, output / name)
     if page.headings.count(1) != 1 or page.headings[0] != 1:
         errors.append("the page must start with its only h1")
     for before, after in zip(page.headings, page.headings[1:]):
@@ -193,9 +240,9 @@ def main():
     OUTPUT.mkdir()
     build(OUTPUT)
     build_trivia(OUTPUT)
-    errors = check_page(OUTPUT)
+    errors = [f"{name}index.html: {error}" for name in PAGES for error in check_page(OUTPUT, name)]
     for error in errors:
-        print(f"index.html: {error}")
+        print(error)
     size = sum(path.stat().st_size for path in OUTPUT.rglob("*") if path.is_file())
     print(f"{OUTPUT.name}: {size / 1e6:.1f} MB, {len(errors)} problems")
     return 1 if errors else 0

@@ -1,0 +1,345 @@
+/* The page "How to play". Each step is one glazed tile on the wall of the kitchen. */
+
+:root {
+  --tile: #f8f1df;
+  --grout: rgb(43 22 16 / 0.18);
+}
+
+@supports (color: light-dark(red, red)) {
+  :root {
+    --tile: light-dark(#f8f1df, #3a3f5e);
+    --grout: light-dark(rgb(43 22 16 / 0.18), rgb(5 8 25 / 0.45));
+  }
+}
+
+/* The three moves */
+
+.awning + .start {
+  padding-block: clamp(4rem, 12vw, 12rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.moves {
+  display: grid;
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: 2rem 0 1.75rem;
+}
+
+.moves div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.moves dd {
+  max-width: 24em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.moves .verb {
+  padding: 0.3rem 1.1rem 0.4rem;
+  font-size: 1.9rem;
+}
+
+.verb {
+  display: inline-block;
+  padding: 0.02rem 0.5rem 0.1rem;
+  color: #fff0d2;
+  font-family: "Caprasimo", "Cooper Black", Georgia, serif;
+  font-weight: 400;
+}
+
+.grab { background: #2c5a47; }
+.act { background: #a43c23; }
+.wait { background: #2b4c92; }
+
+@media (min-width: 56rem) {
+  .moves {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .moves div {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.6rem;
+  }
+}
+
+/* A recipe: the finished dish, and then its steps */
+
+.recipe {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.recipe header {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.recipe header img {
+  height: 6rem;
+  object-fit: contain;
+}
+
+.recipe header ul {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.recipe header li + li {
+  margin-top: 0.3rem;
+}
+
+.steps {
+  display: grid;
+  gap: 0.3rem;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template: "in scene" 1fr "text text" auto / 2fr 3fr;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  background: var(--tile);
+  box-shadow: 0 0 0 0.3rem var(--grout);
+  outline: 0.13rem solid var(--tile-blue);
+  outline-offset: -0.55rem;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  min-width: 2.3rem;
+  padding: 0.35rem 0.5rem 0.4rem;
+  background: var(--tile);
+  color: var(--tile-blue);
+  font: 400 1.6rem/1 "Caprasimo", "Cooper Black", Georgia, serif;
+  text-align: center;
+}
+
+.step p {
+  grid-area: text;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.in {
+  position: relative;
+  z-index: 2;
+  grid-area: in;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.in img {
+  width: 100%;
+  height: 3.25rem;
+  margin-bottom: 0.2rem;
+  object-fit: contain;
+}
+
+/* The scene: a machine or a counter, and the thing in front of it. "--rest" is the height of its surface. */
+
+.scene {
+  position: relative;
+  grid-area: scene;
+  align-self: end;
+  height: 9.75rem;
+}
+
+.scene img {
+  position: absolute;
+  bottom: var(--rest, 0.75rem);
+  left: 50%;
+  width: 10rem;
+  height: 8.25rem;
+  object-fit: contain;
+  object-position: 50% 100%;
+  translate: -50%;
+}
+
+.scene .place {
+  bottom: 0;
+  height: 8.5rem;
+}
+
+.scene .place ~ img {
+  --rest: 4.1rem;
+  width: 5.5rem;
+  height: 4.5rem;
+}
+
+.scene .on-espresso-machine ~ img {
+  --rest: 2.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-left: 0.5rem;
+}
+
+.scene .stage {
+  opacity: 0;
+}
+
+.scene .back {
+  left: calc(100% - 1.75rem);
+  width: 4rem;
+  height: 3.25rem;
+}
+
+.back,
+.parts .left,
+.parts .stage {
+  z-index: 1;
+}
+
+.parts .scene img {
+  width: 7.5rem;
+  height: 5.75rem;
+}
+
+.parts .scene .left,
+.parts .scene .stage {
+  left: 32%;
+  bottom: 3.75rem;
+}
+
+.parts .scene .result {
+  left: 70%;
+  z-index: 2;
+}
+
+.ring {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  aspect-ratio: 1;
+  font-weight: 700;
+}
+
+.ring > * {
+  grid-area: 1 / 1;
+}
+
+.ring abbr {
+  margin-left: 0.1em;
+  text-decoration: none;
+}
+
+.ring circle {
+  fill: none;
+  stroke: var(--grout);
+  stroke-width: 4;
+}
+
+.ring .time {
+  stroke: #d9962b;
+  stroke-dasharray: 100;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+@media (min-width: 40rem) {
+  .steps {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+
+  /* The things wait above the scene and fall into it. */
+  .step {
+    grid-template: "in" minmax(6.5rem, auto) "scene" auto "text" 1fr / 1fr;
+    padding: 1.35rem 1.5rem 1.5rem;
+  }
+
+  .scene {
+    height: 11rem;
+  }
+
+  .in {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 6rem);
+    align-content: start;
+    justify-content: center;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .recipe {
+    grid-template-columns: 14rem 1fr;
+  }
+
+  .recipe header {
+    position: sticky;
+    top: 5rem;
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-self: start;
+  }
+
+  .recipe header img {
+    height: 10rem;
+    object-position: 0 100%;
+  }
+}
+
+@media (min-width: 84rem) {
+  .steps:has(> :last-child:nth-child(4)) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+}
+
+/* Upgrades */
+
+.upgrades {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 0.2rem solid var(--tile-gold);
+}
+
+.upgrades ul {
+  display: grid;
+  gap: 2rem clamp(1.5rem, 5vw, 5rem);
+  margin-top: 1.5rem;
+}
+
+.upgrades li {
+  display: grid;
+  grid-template-columns: 6.5rem 2rem 6.5rem;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.upgrades li p {
+  grid-column: 1 / -1;
+}
+
+.upgrades strong {
+  display: block;
+}
+
+.upgrades svg {
+  fill: var(--tile-gold);
+}
+
+@media (min-width: 48rem) {
+  .upgrades ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

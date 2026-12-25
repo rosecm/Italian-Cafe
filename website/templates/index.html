@@ -1,63 +1,19 @@
-{% from "media.html" import picture, clip, house %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Italian Cafe, a mod for PlateUp!</title>
-  <meta name="description" content="{{ description }}">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#2c5a47" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a2b2a" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="{{ site_url }}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ site_url }}">
-  <meta property="og:title" content="Italian Cafe, a mod for PlateUp!">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ site_url }}assets/img/share.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A red Vespa on an Italian piazza, below a striped awning with the words Italian Cafe">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/icon-48.png" type="image/png" sizes="48x48">
-  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-  <link rel="preload" href="{{ fonts.sign }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ fonts.text }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ css }}">
-  <script type="module" src="{{ js }}"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to the content</a>
+{% extends "base.html" %}
+{% from "media.html" import awning, picture, clip, house %}
+{% set title = "Italian Cafe, a mod for PlateUp!" %}
+{% set moving = "clips" %}
 
-  <header class="fascia">
-    <nav aria-label="Sections">
-      <ul>
+{% block links %}
         <li><a href="#piazza">Piazza</a></li>
         <li><a href="#tables">Tables</a></li>
         <li><a href="#takeout">Takeout</a></li>
         <li><a href="#deliveries">Deliveries</a></li>
         <li><a href="#menu">Menu</a></li>
-      </ul>
-    </nav>
-    <button class="clip-switch" type="button" hidden>
-      <svg class="to-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>
-      <svg class="to-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-      <span class="label">Pause the clips</span>
-    </button>
-    <button class="time-switch" type="button" hidden>
-      <svg class="to-evening" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6Z"/></svg>
-      <svg class="to-day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
-      <span class="label">Show the evening</span>
-    </button>
-  </header>
+{% endblock %}
 
-  <main id="main" tabindex="-1">
+{% block content %}
     <div class="shopfront">
-      <h1 class="awning">
-        <span class="unseen">Italian Cafe</span>
-        <span class="valance" aria-hidden="true">{% for letter in "Italian Cafe" %}<span style="--i: {{ loop.index0 }}">{{ letter if letter != " " }}</span>{% endfor %}</span>
-      </h1>
+      {{ awning("Italian Cafe") }}
       <div class="view">
         {{ clip("hero-day", "A rider on a red Vespa drives past the fountain of the piazza. Cafe tables with parasols and stucco houses with shutters are behind the rider.", "100vw", evening="hero-evening", phone=True, first=True) }}
       </div>
@@ -153,7 +109,10 @@
       <div class="inner">
         <div class="split">
           <h2 id="menu-title">The menu changes with the time of day</h2>
-          <p>You start with tiramisu. Then 16 more cards bring pastries, coffee and gelato, and guests order each one at its own time of day.</p>
+          <div>
+            <p>You start with tiramisu. Then 16 more cards bring pastries, coffee and gelato, and guests order each one at its own time of day.</p>
+            <a class="plate" href="how-to-play/">See the recipes step by step</a>
+          </div>
         </div>
         <figure class="screen">
           {{ clip("slices", "A chef cuts a tray of tiramisu on the kitchen counter and puts each slice on a plate", "(max-width: 82rem) 96vw, 80rem") }}
@@ -210,18 +169,4 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="street">
-    <div class="inner">
-      <p class="soon">Coming soon</p>
-      <div>
-        <p>A mod by Caroline Rose.</p>
-        <p>Italian Cafe is work in progress. The pictures and clips show the present version, and details can still change.</p>
-        <p>Italian Cafe is an independent fan mod. It has no connection to the makers of PlateUp!, and they do not endorse it. The name PlateUp! belongs to its owner.</p>
-        <p class="small">Site contents &copy; 2026 Caroline Rose. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+{% endblock %}

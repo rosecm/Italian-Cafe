@@ -287,11 +287,22 @@ main:focus {
   display: block;
 }
 
-.time-switch.plate {
+.plate {
   margin-top: 1.5rem;
   padding: 0.6rem 1.25rem;
   background: var(--shutter);
   color: var(--cream);
+}
+
+a.plate {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+a.plate:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 40rem) {
@@ -347,7 +358,7 @@ main:focus {
 }
 
 .awning {
-  --flap: calc(100vw / 12);
+  --flap: calc(100vw / var(--flaps));
   position: relative;
   z-index: 2;
   filter: drop-shadow(0 0.6rem 0.5rem var(--shade));
@@ -359,12 +370,12 @@ main:focus {
   height: clamp(1.5rem, 5vw, 4.5rem);
   background:
     linear-gradient(rgb(0 0 0 / 0.28), transparent 65%, rgb(0 0 0 / 0.12)),
-    repeating-linear-gradient(90deg, var(--awning) 0 calc(100% / 12), var(--cloth) 0 calc(100% / 6));
+    repeating-linear-gradient(90deg, var(--awning) 0 calc(100% / var(--flaps)), var(--cloth) 0 calc(200% / var(--flaps)));
 }
 
 .valance {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(var(--flaps), 1fr);
   margin-bottom: calc(var(--flap) * -0.95);
 }
 

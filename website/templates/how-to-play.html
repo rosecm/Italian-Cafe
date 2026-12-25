@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% from "media.html" import awning %}
+{% set title = "How to play Italian Cafe" %}
+{% set moving = "steps" %}
+{% set things = recipes.things %}
+
+{# A picture of a thing from the game. The text beside it has its name, so most pictures need no "alt" text. #}
+{% macro thing(name, class="", alt="") -%}
+<img{% if class %} class="{{ class }}"{% endif %} src="{{ things[name].url }}" width="{{ things[name].width }}" height="{{ things[name].height }}" alt="{{ alt }}" loading="lazy" decoding="async">
+{%- endmacro %}
+
+{% macro verb(name) -%}
+<b class="verb {{ name }}">{{ {"grab": "Grab", "act": "Act", "wait": "Wait"}[name] }}</b>
+{%- endmacro %}
+
+{% macro ring(seconds) -%}
+<span class="ring"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" pathLength="100"/><circle class="time" cx="20" cy="20" r="17" pathLength="100"/></svg><span>{{ seconds }}<abbr title="seconds">s</abbr></span></span>
+{%- endmacro %}
+
+{# One step on a tile. Without scripts and with reduced motion, the tile shows what goes in and what comes out.
+   recipes.js moves the things from the top into the scene. #}
+{% macro step(step) -%}
+<li class="step{{ " parts" if step.left }}"{{ " data-start" if step.start }} data-do="{{ step.do }}">
+  <ul class="in">
+{% for name in step.in %}
+    <li>{{ thing(name) }} {{ things[name].name }}</li>
+{% endfor %}
+  </ul>
+  <div class="scene">
+{% if step.on %}
+    {{ thing(step.on, "place on-" ~ step.on, things[step.on].name) }}
+{% endif %}
+{% if step.left %}
+    {{ thing(step.left, "left") }}
+{% endif %}
+{% for name in [step.start or step.in[0]] + step.stages %}
+    {{ thing(name, "stage") }}
+{% endfor %}
+    {{ thing(step.out, "result", things[step.out].name) }}
+{% if step.back %}
+    {{ thing(step.back, "back") }}
+{% endif %}
+{% if step.seconds %}
+    {{ ring(step.seconds) }}
+{% endif %}
+  </div>
+  <p>{{ verb(step.do) }} {{ step.text }}{% if step.burns %} <strong>It burns after {{ step.burns }} more seconds.</strong>{% endif %}</p>
+</li>
+{%- endmacro %}
+
+{% block links %}
+        <li><a href="{{ root }}">Italian Cafe</a></li>
+{% for group in recipes.groups %}
+        <li><a href="#{{ group.id }}">{{ group.title }}</a></li>
+{% endfor %}
+{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ versioned("assets/css/recipes.css") }}">
+  <script type="module" src="{{ versioned("assets/js/recipes.js") }}"></script>
+{% endblock %}
+
+{% block content %}
+    {{ awning("How to play") }}
+    <section class="wall ochre start" aria-labelledby="start-title">
+      <div class="inner">
+        <h2 class="unseen" id="start-title">The three moves</h2>
+        <p class="steps-lead">Each dish needs only three moves. Follow the tiles from the crate to the plate.</p>
+        <dl class="moves">
+          <div><dt>{{ verb("grab") }}</dt><dd>Press Grab to take a thing, to put it down, or to add it to another one.</dd></div>
+          <div><dt>{{ verb("act") }}</dt><dd>Hold Act to chop, knead or cut.</dd></div>
+          <div><dt>{{ verb("wait") }}</dt><dd>A machine works alone. Do something else in the meantime.</dd></div>
+        </dl>
+        <p>The ring shows the seconds on a normal counter or hob. Better machines are faster.</p>
+      </div>
+    </section>
+
+{% for group in recipes.groups %}
+    <section class="wall {{ group.wall }} group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+      <div class="inner">
+        <div class="split">
+          <h2 id="{{ group.id }}-title">{{ group.title }}</h2>
+          <p>{{ group.intro }}</p>
+        </div>
+{% for recipe in group.recipes %}
+        <article class="recipe">
+          <header>
+            {{ thing(recipe.dish) }}
+            <div>
+              <h3>{{ recipe.name }}</h3>
+              <ul>
+{% for fact in recipe.facts %}
+                <li>{{ fact }}</li>
+{% endfor %}
+              </ul>
+            </div>
+          </header>
+          <ol class="steps">
+{% for item in recipe.steps %}
+            {{ step(item) | indent(12) }}
+{% endfor %}
+          </ol>
+        </article>
+{% endfor %}
+        <section class="upgrades" aria-labelledby="{{ group.id }}-upgrades">
+          <h3 id="{{ group.id }}-upgrades">Upgrades at the Research Desk</h3>
+          <ul>
+{% for upgrade in group.upgrades %}
+            <li>
+              {{ thing(upgrade.from) }}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h10V4l8 8-8 8v-5.5H3Z"/></svg>
+              {{ thing(upgrade.to) }}
+              <p><strong>{{ things[upgrade.from].name }} to {{ things[upgrade.to].name }}</strong> {{ upgrade.text }}</p>
+            </li>
+{% endfor %}
+          </ul>
+        </section>
+      </div>
+    </section>
+{% endfor %}
+{% endblock %}

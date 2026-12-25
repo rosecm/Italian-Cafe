@@ -44,3 +44,11 @@
 {% macro house(number, setting) -%}
 <p class="house"><span class="house-number">{{ number }}</span> <span>Setting: <strong>{{ setting }}</strong></span></p>
 {%- endmacro %}
+
+{# The awning with one letter on each flap. #}
+{% macro awning(text) -%}
+<h1 class="awning" style="--flaps: {{ text | length }}">
+  <span class="unseen">{{ text }}</span>
+  <span class="valance" aria-hidden="true">{% for letter in text %}<span style="--i: {{ loop.index0 }}">{{ letter if letter != " " }}</span>{% endfor %}</span>
+</h1>
+{%- endmacro %}

@@ -1,0 +1,127 @@
+{
+  "things": {
+    "egg": {"name": "Egg", "source": "item-egg"},
+    "egg-cracked": {"name": "Cracked egg", "source": "item-egg-cracked"},
+    "mascarpone": {"name": "Mascarpone", "source": "item-mascarpone"},
+    "milk": {"name": "Milk", "source": "item-milk"},
+    "flour": {"name": "Flour", "source": "item-flour"},
+    "sugar": {"name": "Sugar", "source": "item-sugar"},
+    "strawberry": {"name": "Strawberry", "source": "item-strawberry"},
+    "strawberry-sliced": {"name": "Sliced strawberries", "source": "item-sliced-strawberries"},
+    "hazelnuts": {"name": "Hazelnuts", "source": "item-hazelnuts"},
+    "hazelnuts-chopped": {"name": "Chopped hazelnuts", "source": "item-chopped-hazelnuts"},
+    "hazelnut-butter": {"name": "Hazelnut butter", "source": "item-hazelnut-butter"},
+    "cup": {"name": "Coffee cup", "source": "item-coffee-cup", "light": 55},
+    "espresso": {"name": "Espresso", "source": "item-coffee-cup-coffee", "light": 55},
+    "cocoa": {"name": "Cocoa shaker", "source": "item-cocoa-shaker"},
+    "ladyfingers": {"name": "Ladyfingers", "source": "item-tiramisu-ladyfingers"},
+
+    "bowl": {"name": "Mixing bowl", "source": "item-mixing-bowl-empty"},
+    "bowl-mascarpone": {"name": "Unmixed cream", "source": "item-mascarpone-bowl"},
+    "bowl-cream": {"name": "Whipped mascarpone", "source": "item-whipped-mascarpone"},
+    "bowl-hazelnut": {"name": "Unmixed hazelnut cream", "source": "item-hazelnut-mascarpone-bowl"},
+    "bowl-hazelnut-cream": {"name": "Hazelnut cream", "source": "item-hazelnut-whipped-mascarpone"},
+    "bowl-egg": {"name": "Egg in a bowl", "source": "item-mixing-bowl-unmixed-2"},
+    "bowl-egg-flour": {"name": "Egg and flour in a bowl", "source": "item-mixing-bowl-unmixed-3"},
+    "bowl-batter-unmixed": {"name": "Unmixed batter", "source": "item-mixing-bowl-unmixed"},
+    "bowl-batter": {"name": "Batter", "source": "item-mixing-bowl-mixed"},
+
+    "dish": {"name": "Tiramisu dish", "source": "item-tiramisu-dish"},
+    "dish-dry": {"name": "Dish with dry ladyfingers", "source": "item-tiramisu-dish-with-dry-ladyfingers"},
+    "dish-coffee": {"name": "Dish with soaked ladyfingers", "source": "item-tiramisu-dish-with-coffee-ladyfingers"},
+    "dish-cream": {"name": "Dish with cream", "source": "item-tiramisu-classic-layered"},
+    "dish-cocoa": {"name": "Soft tiramisu", "source": "item-tiramisu-classic-unchilled-tray"},
+    "dish-chilled": {"name": "Chilled tiramisu", "source": "item-tiramisu-classic-tray"},
+    "dish-left3": {"name": "Tiramisu with three slices left", "source": "item-tiramisu-classic-tray-left3"},
+    "slice": {"name": "Slice of tiramisu", "source": "item-tiramisu-classic-slice"},
+    "plate": {"name": "Plate", "source": "item-plate"},
+    "tiramisu": {"name": "Tiramisu", "source": "item-tiramisu-classic-plated-2"},
+    "tiramisu-hazelnuts": {"name": "Hazelnut Crunch Tiramisu", "source": "item-tiramisu-classic-plated-3"},
+    "tiramisu-strawberries": {"name": "Strawberry Tiramisu", "source": "item-tiramisu-classic-plated-last"},
+    "tiramisu-hazelnut-cream": {"name": "Hazelnut Cream Tiramisu", "source": "item-tiramisu-hazelnut-cream-plated-2"},
+    "large-dish-chilled": {"name": "Large tiramisu dish", "source": "item-tiramisu-classic-large-tray"},
+
+    "sheet": {"name": "Baking sheet", "source": "item-tiramisu-baking-sheet"},
+    "sheet-raw": {"name": "Raw ladyfingers", "source": "item-tiramisu-savoiardi-sheet-raw"},
+    "sheet-baked": {"name": "Baked ladyfingers", "source": "item-tiramisu-savoiardi-sheet-baked"},
+
+    "counter": {"name": "Counter", "source": "appliance-counter"},
+    "hob": {"name": "Hob", "source": "appliance-hob"},
+    "espresso-machine": {"name": "Espresso Machine", "source": "appliance-espresso-machine", "light": 55},
+    "fridge": {"name": "Cafe Fridge", "source": "appliance-cafe-cafe-fridge"},
+    "blast-chiller": {"name": "Blast Chiller", "source": "appliance-cafe-blast-chiller"},
+    "dish-stand": {"name": "Tiramisu Dish", "source": "appliance-cafe-tiramisu-dish"},
+    "large-dish-stand": {"name": "Large Tiramisu Dish", "source": "appliance-cafe-large-tiramisu-dish"}
+  },
+  "groups": [
+    {
+      "id": "tiramisu",
+      "wall": "kitchen",
+      "title": "Tiramisu",
+      "intro": "You start your cafe with this dish. All layers go into one dish, and it must chill before you can cut it.",
+      "recipes": [
+        {
+          "name": "Tiramisu",
+          "dish": "tiramisu",
+          "facts": ["Your first dish", "4 slices for 5 coins each", "All day. With the Cornetto card, only in the afternoon and evening"],
+          "steps": [
+            {"do": "act", "on": "counter", "in": ["egg"], "out": "egg-cracked", "text": "Crack the egg on a counter."},
+            {"do": "grab", "start": "bowl", "in": ["mascarpone", "milk", "egg-cracked"], "out": "bowl-mascarpone", "text": "Put all three into a mixing bowl."},
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["bowl-mascarpone"], "out": "bowl-cream", "text": "Knead it."},
+            {"do": "wait", "seconds": 3, "on": "espresso-machine", "in": ["cup"], "out": "espresso", "text": "Take a cup from the machine. Then put it back in to fill it."},
+            {"do": "grab", "start": "dish", "in": ["ladyfingers", "espresso"], "stages": ["dish-dry"], "out": "dish-coffee", "text": "The ladyfingers go into the dish first. Then pour the espresso over them."},
+            {"do": "grab", "start": "dish-coffee", "in": ["bowl-cream"], "back": "bowl", "out": "dish-cream", "text": "Pour the cream over them. You get the empty bowl back."},
+            {"do": "grab", "start": "dish-cream", "in": ["cocoa"], "back": "cocoa", "out": "dish-cocoa", "text": "Dust it with cocoa. The shaker never gets empty."},
+            {"do": "wait", "seconds": 13.3, "on": "fridge", "in": ["dish-cocoa"], "out": "dish-chilled", "text": "Chill it. You cannot cut a soft tiramisu."},
+            {"do": "act", "start": "dish-chilled", "left": "dish-left3", "in": ["plate"], "out": "tiramisu", "text": "Cut a slice, and put it on a plate. After four slices, use the dish again."}
+          ]
+        },
+        {
+          "name": "Hazelnut Cream Tiramisu",
+          "dish": "tiramisu-hazelnut-cream",
+          "facts": ["Card: needs Tiramisu", "4 slices for 6 coins each"],
+          "steps": [
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["hazelnuts"], "out": "hazelnuts-chopped", "text": "Chop the hazelnuts."},
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["hazelnuts-chopped"], "out": "hazelnut-butter", "text": "Knead them."},
+            {"do": "grab", "start": "bowl-mascarpone", "in": ["hazelnut-butter"], "out": "bowl-hazelnut", "text": "Add the butter to the cream. It can be unmixed or whipped."},
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["bowl-hazelnut"], "out": "bowl-hazelnut-cream", "text": "Knead it. Then make the tiramisu with this cream."}
+          ]
+        },
+        {
+          "name": "Hazelnut Crunch Tiramisu",
+          "dish": "tiramisu-hazelnuts",
+          "facts": ["Card: needs Tiramisu", "1 more coin for each slice"],
+          "steps": [
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["hazelnuts"], "out": "hazelnuts-chopped", "text": "Chop the hazelnuts."},
+            {"do": "grab", "start": "tiramisu", "in": ["hazelnuts-chopped"], "out": "tiramisu-hazelnuts", "text": "Put them on a slice when a guest orders it."}
+          ]
+        },
+        {
+          "name": "Strawberry Tiramisu",
+          "dish": "tiramisu-strawberries",
+          "facts": ["Card: needs Tiramisu", "1 more coin for each slice"],
+          "steps": [
+            {"do": "act", "seconds": 2, "on": "counter", "in": ["strawberry"], "out": "strawberry-sliced", "text": "Slice the strawberries."},
+            {"do": "grab", "start": "tiramisu", "in": ["strawberry-sliced"], "out": "tiramisu-strawberries", "text": "Put them on a slice when a guest orders it. Some guests want hazelnuts too."}
+          ]
+        },
+        {
+          "name": "Homemade Savoiardi",
+          "dish": "ladyfingers",
+          "facts": ["Card from day 6: needs Tiramisu", "3 more coins for each tiramisu", "The crate of ladyfingers goes away, so you bake your own"],
+          "steps": [
+            {"do": "grab", "start": "bowl", "in": ["egg-cracked", "flour", "sugar"], "stages": ["bowl-egg", "bowl-egg-flour"], "out": "bowl-batter-unmixed", "text": "Put all three into a mixing bowl."},
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["bowl-batter-unmixed"], "out": "bowl-batter", "text": "Knead it."},
+            {"do": "grab", "start": "sheet", "in": ["bowl-batter"], "back": "bowl", "out": "sheet-raw", "text": "Pour the batter onto the baking sheet. You get the empty bowl back."},
+            {"do": "wait", "seconds": 5, "burns": 10, "on": "hob", "in": ["sheet-raw"], "out": "sheet-baked", "text": "Bake them on a hob or in an oven."},
+            {"do": "act", "in": ["sheet-baked"], "left": "sheet", "out": "ladyfingers", "text": "Take two portions from the sheet. Each one is enough for one tiramisu dish."}
+          ]
+        }
+      ],
+      "upgrades": [
+        {"from": "dish-stand", "to": "large-dish-stand", "text": "8 slices in place of 4"},
+        {"from": "fridge", "to": "blast-chiller", "text": "Chills a tiramisu in 6.7 seconds in place of 13.3"}
+      ]
+    }
+  ]
+}
