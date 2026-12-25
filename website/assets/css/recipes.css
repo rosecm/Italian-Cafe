@@ -200,6 +200,18 @@
   margin-left: 0.3rem;
 }
 
+.scene .on-churner ~ img {
+  --rest: 3.1rem;
+  width: 4.6rem;
+  height: 3.6rem;
+}
+
+.scene .on-sink ~ img {
+  --rest: 2.9rem;
+  width: 4.6rem;
+  height: 3.6rem;
+}
+
 .scene .stage {
   opacity: 0;
 }

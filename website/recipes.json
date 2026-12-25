@@ -69,6 +69,27 @@
     "espresso-sugar": {"name": "Chilled espresso with sugar", "source": "item-coffee-shakerato-mix", "light": 55},
     "shakerato": {"name": "Caffe Shakerato", "source": "item-coffee-caffe-shakerato"},
 
+    "tub": {"name": "Gelato Tub", "source": "item-gelato-tub"},
+    "tub-milk": {"name": "Milk", "source": "item-gelato-base-2"},
+    "tub-gelato": {"name": "Milk and sugar", "source": "item-gelato-base"},
+    "tub-water": {"name": "Water", "source": "item-gelato-sorbetto-base-2"},
+    "tub-sorbetto": {"name": "Water and sugar", "source": "item-gelato-sorbetto-base"},
+    "tub-chocolate-raw": {"name": "Chocolate mix", "source": "item-gelato-gelato-cioccolato-raw"},
+    "tub-chocolate-soft": {"name": "Soft gelato", "source": "item-gelato-gelato-cioccolato-soft"},
+    "tub-chocolate": {"name": "Cold gelato", "source": "item-gelato-gelato-cioccolato-tub"},
+    "tub-chocolate-left3": {"name": "Three scoops", "source": "item-gelato-gelato-cioccolato-tub-left3"},
+    "tub-coffee-raw": {"name": "Coffee mix", "source": "item-gelato-gelato-caffe-raw"},
+    "tub-hazelnut-raw": {"name": "Hazelnut mix", "source": "item-gelato-gelato-nocciola-raw"},
+    "tub-gianduia-raw": {"name": "Gianduia mix", "source": "item-gelato-gelato-gianduja-raw"},
+    "tub-lemon-raw": {"name": "Lemon mix", "source": "item-gelato-sorbetto-limone-raw"},
+    "tub-strawberry-raw": {"name": "Strawberry mix", "source": "item-gelato-sorbetto-fragola-raw"},
+    "cup-chocolate": {"name": "Gelato al Cioccolato", "source": "item-gelato-gelato-cioccolato-cup"},
+    "cup-coffee": {"name": "Gelato al Caffe", "source": "item-gelato-gelato-caffe-cup"},
+    "cup-hazelnut": {"name": "Gelato alla Nocciola", "source": "item-gelato-gelato-nocciola-cup"},
+    "cup-gianduia": {"name": "Gelato al Gianduia", "source": "item-gelato-gelato-gianduja-cup"},
+    "cup-lemon": {"name": "Sorbetto al Limone", "source": "item-gelato-sorbetto-limone-cup"},
+    "cup-strawberry": {"name": "Sorbetto alla Fragola", "source": "item-gelato-sorbetto-fragola-cup"},
+
     "counter": {"name": "Counter", "source": "appliance-counter"},
     "hob": {"name": "Hob", "source": "appliance-hob"},
     "espresso-machine": {"name": "Espresso Machine", "source": "appliance-espresso-machine", "light": 55},
@@ -79,7 +100,12 @@
     "parchment-roll": {"name": "Parchment Roll", "source": "appliance-cafe-parchment-roll"},
     "silpat-stand": {"name": "Silpat Stand", "source": "appliance-cafe-silpat-stand"},
     "steamer": {"name": "Milk Steamer", "source": "appliance-cafe-milk-steamer"},
-    "steam-wand": {"name": "Commercial Steam Wand", "source": "appliance-cafe-commercial-steam-wand"}
+    "steam-wand": {"name": "Commercial Steam Wand", "source": "appliance-cafe-commercial-steam-wand"},
+    "sink": {"name": "Sink", "source": "appliance-sink-start"},
+    "churner": {"name": "Gelato Churner", "source": "appliance-cafe-gelato-churner"},
+    "commercial-churner": {"name": "Commercial Churner", "source": "appliance-cafe-commercial-churner"},
+    "tub-stand": {"name": "Gelato Tub Stand", "source": "appliance-cafe-gelato-tub-stand"},
+    "triple-tub-stand": {"name": "Triple Gelato Tub Stand", "source": "appliance-cafe-triple-gelato-tub-stand"}
   },
   "groups": [
     {
@@ -234,6 +260,77 @@
       "upgrades": [
         {"from": "steamer", "to": "steam-wand", "text": "Steams milk in 0.7 seconds in place of 2"},
         {"from": "fridge", "to": "blast-chiller", "text": "Chills an espresso in 1.7 seconds in place of 3.3"}
+      ]
+    },
+    {
+      "id": "gelato",
+      "wall": "shutter",
+      "title": "Gelato",
+      "intro": "These cards can come from day 3. Each tub fills 4 paper cups, so there are no dirty plates. When you also have Cornetto, guests order gelato only in the afternoon and evening.",
+      "recipes": [
+        {
+          "name": "Gelato al Cioccolato",
+          "dish": "cup-chocolate",
+          "facts": ["Card: needs Tiramisu", "4 cups for 5 coins each"],
+          "steps": [
+            {"do": "grab", "start": "tub", "in": ["milk", "sugar"], "stages": ["tub-milk"], "out": "tub-gelato", "text": "Put milk and sugar into the tub."},
+            {"do": "grab", "start": "tub-gelato", "in": ["cocoa"], "out": "tub-chocolate-raw", "text": "Add the cocoa. The shaker is never empty."},
+            {"do": "wait", "seconds": 4, "on": "churner", "in": ["tub-chocolate-raw"], "out": "tub-chocolate-soft", "text": "Churn it. You get the Gelato Churner with your first gelato or sorbetto."},
+            {"do": "wait", "seconds": 6.7, "on": "fridge", "in": ["tub-chocolate-soft"], "out": "tub-chocolate", "text": "Chill it. Nobody can scoop a soft gelato."},
+            {"do": "act", "in": ["tub-chocolate"], "left": "tub-chocolate-left3", "out": "cup-chocolate", "text": "Scoop it into a cup. After four cups, use the tub again."}
+          ]
+        },
+        {
+          "name": "Gelato al Caffe",
+          "dish": "cup-coffee",
+          "facts": ["Card: needs Tiramisu", "4 cups for 5 coins each"],
+          "steps": [
+            {"do": "grab", "start": "tub-gelato", "in": ["espresso"], "out": "tub-coffee-raw", "text": "Add an espresso to milk and sugar. Then churn, chill and scoop it."}
+          ]
+        },
+        {
+          "name": "Gelato alla Nocciola",
+          "dish": "cup-hazelnut",
+          "facts": ["Card: needs a hazelnut card, or any gelato or sorbetto", "4 cups for 6 coins each"],
+          "steps": [
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["hazelnuts"], "out": "hazelnuts-chopped", "text": "Chop the hazelnuts."},
+            {"do": "act", "seconds": 2.7, "on": "counter", "in": ["hazelnuts-chopped"], "out": "hazelnut-butter", "text": "Knead them."},
+            {"do": "grab", "start": "tub-gelato", "in": ["hazelnut-butter"], "out": "tub-hazelnut-raw", "text": "Add the butter to milk and sugar. Then churn, chill and scoop it."}
+          ]
+        },
+        {
+          "name": "Gelato al Gianduia",
+          "dish": "cup-gianduia",
+          "facts": ["Card: needs a hazelnut card, or any gelato or sorbetto", "4 cups for 6 coins each"],
+          "steps": [
+            {"do": "grab", "start": "tub-gelato", "in": ["cocoa", "hazelnut-butter"], "stages": ["tub-chocolate-raw"], "out": "tub-gianduia-raw", "text": "Add cocoa and hazelnut butter to milk and sugar. Then churn, chill and scoop it."}
+          ]
+        },
+        {
+          "name": "Sorbetto al Limone",
+          "dish": "cup-lemon",
+          "facts": ["Card: needs Caffe al Limone, or any gelato or sorbetto", "4 cups for 5 coins each"],
+          "steps": [
+            {"do": "act", "on": "sink", "in": ["tub"], "out": "tub-water", "text": "Hold the tub at an empty sink, and fill it with water."},
+            {"do": "grab", "start": "tub-water", "in": ["sugar"], "out": "tub-sorbetto", "text": "Add the sugar."},
+            {"do": "act", "on": "counter", "in": ["lemon"], "out": "lemon-sliced", "text": "Slice a lemon."},
+            {"do": "grab", "start": "tub-sorbetto", "in": ["lemon-sliced"], "out": "tub-lemon-raw", "text": "Add it to the tub. Then churn, chill and scoop it."}
+          ]
+        },
+        {
+          "name": "Sorbetto alla Fragola",
+          "dish": "cup-strawberry",
+          "facts": ["Card: needs Strawberry Tiramisu, or any gelato or sorbetto", "4 cups for 5 coins each"],
+          "steps": [
+            {"do": "act", "seconds": 2, "on": "counter", "in": ["strawberry"], "out": "strawberry-sliced", "text": "Slice the strawberries."},
+            {"do": "grab", "start": "tub-sorbetto", "in": ["strawberry-sliced"], "out": "tub-strawberry-raw", "text": "Add them to water and sugar. Then churn, chill and scoop it."}
+          ]
+        }
+      ],
+      "upgrades": [
+        {"from": "churner", "to": "commercial-churner", "text": "Churns in 2 seconds in place of 4"},
+        {"from": "tub-stand", "to": "triple-tub-stand", "text": "Three tubs in one place"},
+        {"from": "fridge", "to": "blast-chiller", "text": "Chills a gelato in 3.3 seconds in place of 6.7"}
       ]
     }
   ]
