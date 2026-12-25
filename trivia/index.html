@@ -165,8 +165,9 @@
     .players li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
     .players input { flex: 1 1 7rem; width: 7rem; min-width: 0; min-height: 3rem; padding: 0.3rem 0.7rem; border: 0.125rem solid var(--line); border-radius: 0.7rem; background: #fffaf0; color: var(--ink); font: inherit; }
     .players input::placeholder { color: #6d5443; opacity: 1; }
-    .players button { flex: none; padding: 0.2rem; }
-    .players button svg { display: block; width: 1.3rem; height: 1.3rem; margin: auto; }
+    .players strong { min-width: 0; overflow-wrap: anywhere; }
+    .players [data-label] { flex: none; padding: 0.2rem; }
+    .players [data-label] svg { display: block; width: 1.3rem; height: 1.3rem; margin: auto; }
     .players output { flex: none; min-width: 2rem; font-size: 1.4rem; font-weight: 700; text-align: center; }
     .players .everyone { flex: 1; font-weight: 700; }
 
@@ -194,12 +195,12 @@
     /* The game */
 
     .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.4rem; }
-    .scores li { min-width: 0; padding: 0.2rem 0.5rem; border: 0.125rem solid rgb(255 240 210 / 0.45); border-radius: 0.7rem; text-align: center; line-height: 1.2; }
-    .scores .name { display: block; overflow: hidden; font-size: 0.95rem; text-overflow: ellipsis; white-space: nowrap; }
+    .scores li { min-width: 0; padding: 0.2rem 0.3rem; border: 0.125rem solid rgb(255 240 210 / 0.45); border-radius: 0.7rem; text-align: center; line-height: 1.2; }
+    .scores .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 0.95rem; line-height: 1.1; overflow-wrap: anywhere; }
     .scores b { font-size: 1.25rem; }
     .scores [aria-current] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
 
-    .turn { color: var(--red-dark); font-size: 1.35rem; }
+    .turn { min-width: 0; color: var(--red-dark); font-size: 1.35rem; overflow-wrap: anywhere; }
     .tags { font-size: 0.95rem; }
     .question { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
     .question h2 { font: 600 clamp(1.3rem, 1.1rem + 1.1vw, 1.9rem)/1.25 var(--text); font-variant-numeric: lining-nums; }
@@ -261,6 +262,8 @@
       [data-view="play"] h1, [data-view="end"] h1 { font-size: 1.05rem; }
       header .row { flex-wrap: nowrap; }
       .choices .rest { display: none; }
+      .scores li { padding-inline: 0.15rem; }
+      .scores .name { font-size: 0.9rem; }
       header button { padding-inline: 0.7rem; }
     }
 
@@ -269,7 +272,8 @@
       [data-view="play"] .lights { display: none; }
       [data-view="play"] header { padding-block: 0; }
       [data-view="play"] main { gap: 0.5rem; }
-      .scores li { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding-block: 0; }
+      .scores li { display: flex; align-items: center; justify-content: center; gap: 0.25rem; padding-block: 0; }
+      .turn { font-size: 1.2rem; }
       .scores b { font-size: 1.1rem; }
       .question { gap: 0.6rem; }
       .question h2 { line-height: 1.2; }
@@ -371,7 +375,7 @@
         topicsOff: [], used: [],
         players: [newPlayer(), newPlayer()], group: newPlayer("Everyone"),
         playing: false, finished: false,
-        last: -1, // The index of the player who answered the last question
+        turn: 0, // The index of the player who has the next question
       };
     }
 
@@ -393,7 +397,7 @@
         if (saved.group) state.group = { ...player(saved.group), name: "Everyone" };
         state.playing = saved.playing === true;
         state.finished = saved.finished === true;
-        if (Number.isInteger(saved.last)) state.last = Math.max(-1, Math.min(saved.last, state.players.length - 1));
+        state.turn = count(saved.turn) % state.players.length;
       } catch {
         return freshState();
       }
@@ -409,9 +413,10 @@
     }
 
     let state = loadState();
-    let current = null; // The question on the screen: { question, order, answered, picked, isRight, isOpen, player }
-    let shownAt = 0;
+    // The question on the screen: { question, order, player, answered, picked, isOpen, isCounted, isRight }
+    let current = null;
     let timeLeft = 0;
+    let lastTick = 0;
 
     const players = () => (state.turns ? state.players : [state.group]);
     const nameOf = (player) => player.name.trim() || `Player ${players().indexOf(player) + 1 || ""}`;
@@ -419,15 +424,31 @@
     const fits = (question) => !state.topicsOff.includes(question.topic) && isLevel(question);
     const isNew = (question) => !state.used.includes(question.id);
 
+    const hasQuestions = (player) => !state.length || player.asked < state.length;
+
     /** Returns the player who has the next question, or undefined at the end of the round. */
     function nextPlayer() {
       const all = players();
-      for (let step = 1; step <= all.length; step++) {
-        const player = all[(state.last + step) % all.length];
-        if (!state.length || player.asked < state.length) return player;
-      }
-      return undefined;
+      return all.map((_, step) => all[(state.turn + step) % all.length]).find(hasQuestions);
     }
+
+    /** Returns false when the settings or the players changed in a way that does not fit the question on the screen. */
+    function isValid({ question, player, answered, isCounted }) {
+      return players().includes(player) && (isCounted ? !state.length || player.asked <= state.length : hasQuestions(player))
+        && (answered || fits(question));
+    }
+
+    /** Ignores all clicks for a short time, because the second click of a double tap can hit a new button. */
+    function lock() {
+      lockedUntil = performance.now() + 350;
+    }
+
+    let lockedUntil = 0;
+    document.addEventListener("click", (event) => {
+      if (performance.now() >= lockedUntil) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
 
     /* Small helpers for the page */
 
@@ -532,16 +553,33 @@
       if (start) start.disabled = !hasTopics;
     }
 
-    function settingsForm() {
-      const remove = make("div", { class: "row" });
-      const first = button("Delete everything", () => {
-        remove.replaceChildren(
-          make("strong", {}, "Delete the names, the scores and the settings?"),
-          button("Yes, delete everything", deleteEverything),
-          button("No", () => { remove.replaceChildren(first); first.focus(); }, "quiet"));
-        remove.querySelector("button").focus();
+    /** Shows a question with "Yes" and "No" in place of the content of a row. */
+    function ask(row, opener, text, yes, onyes) {
+      const content = [...row.childNodes];
+      const no = button("No", () => {
+        row.replaceChildren(...content);
+        opener.focus();
+        lock();
       }, "quiet");
-      remove.append(first);
+      row.replaceChildren(make("strong", {}, text), button(yes, onyes), no);
+      no.focus();
+      lock();
+    }
+
+    /** Returns a row with a button that asks before it does something. */
+    function askingButton(label, text, yes, onyes) {
+      const opener = button(label, () => ask(row, opener, text, yes, onyes), "quiet");
+      const row = make("div", { class: "row" }, opener);
+      return row;
+    }
+
+    const finishButton = () => askingButton("Finish the round now", "Finish this round?", "Yes, finish it", () => {
+      state.finished = true;
+      if (dialog.open) dialog.close();
+      else nextQuestion();
+    });
+
+    function settingsForm() {
       return [
         topicBoxes(),
         make("p", { "data-left": true, role: "status" }),
@@ -552,7 +590,7 @@
         make("div", { class: "row apart" },
           make("p", {}, `The game has ${QUESTIONS.length} questions.`),
           button("Get new questions", getNewQuestions, "quiet")),
-        remove,
+        askingButton("Delete everything", "Delete the names, the scores and the settings?", "Yes, delete everything", deleteEverything),
       ];
     }
 
@@ -583,7 +621,7 @@
         list.lastElementChild.querySelector("input").focus();
       }, "quiet");
       const smallButton = (name, label, onclick) =>
-        make("button", { type: "button", class: "quiet", "aria-label": label, onclick }, icon(name));
+        make("button", { type: "button", class: "quiet", "data-label": label, onclick }, icon(name));
 
       function update() {
         list.replaceChildren(...players().map((player, index) => {
@@ -593,26 +631,40 @@
             score.textContent = player.score;
             save();
           };
-          return make("li", { class: withScores ? "scored" : undefined },
+          const remove = () => {
+            state.players.splice(index, 1);
+            if (index < state.turn) state.turn--;
+            state.turn %= state.players.length;
+            update();
+            add.focus();
+            lock();
+          };
+          const setLabels = () => {
+            for (const element of row.querySelectorAll("[data-label]")) {
+              element.setAttribute("aria-label", `${element.dataset.label} ${nameOf(player)}`);
+            }
+          };
+          const row = make("li", { class: withScores ? "scored" : undefined },
             state.turns
               ? make("input", {
                 type: "text", value: player.name, placeholder: `Player ${index + 1}`, maxlength: 16,
                 "aria-label": `Name of player or team ${index + 1}`, autocomplete: "off",
-                oninput: (event) => { player.name = event.target.value; save(); },
+                oninput: (event) => { player.name = event.target.value; setLabels(); save(); },
               })
               : make("span", { class: "everyone" }, player.name),
             withScores && [
-              smallButton("minus", `One point less for ${nameOf(player)}`, change(-1)),
+              smallButton("minus", "One point less for", change(-1)),
               score,
-              smallButton("plus", `One point more for ${nameOf(player)}`, change(1)),
+              smallButton("plus", "One point more for", change(1)),
             ],
             state.turns && state.players.length > 1
-              && smallButton("no", `Remove ${nameOf(player)}`, () => {
-                state.players.splice(index, 1);
-                if (index <= state.last) state.last--;
-                update();
-                add.focus();
+              && smallButton("no", "Remove", (event) => {
+                // In a round, a player also has a score.
+                if (withScores) ask(row, event.currentTarget, `Remove ${nameOf(player)}?`, "Yes, remove", remove);
+                else remove();
               }));
+          setLabels();
+          return row;
         }));
         add.hidden = !state.turns || state.players.length >= MAX_PLAYERS;
         save();
@@ -638,20 +690,17 @@
     }
 
     document.getElementById("open-scores").addEventListener("click", () =>
-      openDialog("Scores", [playersForm(true), !state.finished && make("div", { class: "row" },
-        button("Finish the round now", () => { state.finished = true; save(); dialog.close(); }, "quiet"))]));
+      openDialog("Scores", [playersForm(true), !state.finished && finishButton()]));
     document.getElementById("open-settings").addEventListener("click", () => openDialog("Settings", settingsForm()));
 
     dialog.addEventListener("close", () => {
       dialog.replaceChildren();
       if (!state.playing) return;
-      if (!current || !current.answered) {
-        // The open question can be from a topic or a level that is now off.
-        if (!current || !fits(current.question)) nextQuestion();
-        else {
-          if (state.choices !== before.choices) current.order = orderChoices(current.question);
-          if (state.timer !== before.timer) timeLeft = state.timer;
-        }
+      save();
+      if (!current || !isValid(current)) return nextQuestion();
+      if (!current.answered) {
+        if (state.choices !== before.choices) current.order = orderChoices(current.question);
+        if (state.timer !== before.timer) timeLeft = state.timer;
       }
       show();
     });
@@ -660,7 +709,7 @@
 
     function startRound() {
       for (const player of [...state.players, state.group]) Object.assign(player, { score: 0, asked: 0 });
-      Object.assign(state, { playing: true, finished: false, last: -1 });
+      Object.assign(state, { playing: true, finished: false, turn: 0 });
       nextQuestion();
     }
 
@@ -682,7 +731,7 @@
         // First the topic and then the question, so that each topic comes equally often.
         const topic = pickOne([...new Set(list.map((question) => question.topic))]);
         const question = pickOne(list.filter((other) => other.topic === topic));
-        current = { question, order: orderChoices(question), answered: false };
+        current = { question, order: orderChoices(question), player: nextPlayer(), answered: false };
         state.used.push(question.id);
       }
       timeLeft = state.timer;
@@ -695,27 +744,23 @@
       show();
     }
 
-    /** Protects against a double tap, which can hit a button of the next view. */
-    const isTooEarly = () => performance.now() - shownAt < 350;
-
     function addPoint(isRight) {
       const { player } = current;
       player.asked++;
       if (isRight) player.score++;
-      current.isRight = isRight;
-      if (players().includes(player)) state.last = players().indexOf(player);
+      Object.assign(current, { isCounted: true, isRight });
+      state.turn = (players().indexOf(player) + 1) % players().length;
       save();
     }
 
     /** Shows the answer. "picked" is null when the time is over or when the players say the answer aloud. */
     function answer(picked) {
-      Object.assign(current, { answered: true, picked, isOpen: state.choices === 1, player: nextPlayer() });
+      Object.assign(current, { answered: true, picked, isOpen: state.choices === 1 });
       if (!current.isOpen) addPoint(picked === current.question.a);
       show();
     }
 
     function judge(isRight) {
-      if (isTooEarly()) return;
       addPoint(isRight);
       statusLine.textContent = isRight ? `One point for ${nameOf(current.player)}.` : "No point.";
       nextQuestion();
@@ -729,11 +774,12 @@
       const view = !state.playing ? "setup" : isEnd ? "end" : "play";
       document.body.dataset.view = view;
       document.getElementById("tools").hidden = view === "setup";
-      shownAt = performance.now();
+      lastTick = performance.now();
       document.querySelector(".confetti")?.remove();
       ({ setup: showSetup, play: showPlay, end: showEnd })[view]();
       updateCounts();
       if (isFirst) return;
+      lock();
       const target = main.querySelector("[data-focus]");
       if (target) target.focus({ preventScroll: true });
       if (isAnswer && view === "play") main.querySelector(".result").scrollIntoView({ block: "nearest" });
@@ -765,12 +811,11 @@
 
     function showPlay() {
       if (!current) return showEmpty();
-      const { question, answered } = current;
-      const player = answered ? current.player : nextPlayer();
+      const { question, player, answered, isCounted } = current;
       const isOpen = answered ? current.isOpen : state.choices === 1;
       const total = state.length * players().length;
-      const asked = players().reduce((sum, other) => sum + other.asked, 0);
-      const number = `Question ${answered && !isOpen ? asked : asked + 1}${total ? ` of ${total}` : ""}`;
+      const asked = players().reduce((sum, other) => sum + Math.min(other.asked, state.length || Infinity), 0);
+      const number = `Question ${isCounted ? asked : asked + 1}${total ? ` of ${total}` : ""}`;
       const topic = TOPIC_NAMES[question.topic] || question.topic;
 
       main.replaceChildren(scoreList(player), make("section", { class: "card question", "aria-label": number },
@@ -783,9 +828,9 @@
         !isOpen && choiceList(),
         answered && resultBox(),
         !answered && isOpen && make("div", { class: "bottom" },
-          button("Show the answer", () => { if (!isTooEarly()) answer(null); }, "main", { "data-next": true })),
+          button("Show the answer", () => answer(null), "main", { "data-next": true })),
         !answered && make("div", { class: "row apart" },
-          button("Skip this question", () => { if (!isTooEarly()) nextQuestion(); }, "quiet"),
+          button("Skip this question", nextQuestion, "quiet"),
           make("p", { "data-left": true }))));
       updateTimer();
     }
@@ -798,7 +843,7 @@
         return make("li", { class: answered && !isRight && !isWrong ? "rest" : undefined }, make("button", {
           type: "button", disabled: answered, class: isRight ? "right" : isWrong ? "wrong" : undefined,
           "data-choice": index + 1,
-          onclick: () => { if (!isTooEarly()) answer(choice); },
+          onclick: () => answer(choice),
         },
         make("span", { class: "mark", "aria-hidden": "true" }, isRight ? icon("yes") : isWrong ? icon("no") : String(index + 1)),
         make("span", {}, choice, isRight && unseen(", the right answer"), isWrong && unseen(", your answer, wrong"))));
@@ -815,7 +860,7 @@
         ? make("div", { class: "judge" },
           button("We got it", () => judge(true), "main yes", { "data-choice": 1 }),
           button("Not this time", () => judge(false), "main", { "data-choice": 2 }))
-        : button(nextPlayer() ? "Next" : "Show the result", () => { if (!isTooEarly()) nextQuestion(); }, "main", { "data-next": true });
+        : button(nextPlayer() ? "Next" : "Show the result", nextQuestion, "main", { "data-next": true });
       return make("div", { class: "done stack" }, text, make("div", { class: "bottom" }, next));
     }
 
@@ -833,7 +878,7 @@
             nextQuestion();
           }),
           button("Get new questions", getNewQuestions, "quiet"),
-          button("Finish the round now", () => { state.finished = true; nextQuestion(); }, "quiet"))));
+          finishButton())));
     }
 
     function showEnd() {
@@ -851,7 +896,7 @@
             make("span", { class: "place" }, unseen("Place "), `${place}.`),
             make("span", { class: "name" }, nameOf(player)), make("b", {}, plural(player.score, "point")));
         })) : make("p", { style: "text-align: center" }, "Well done, all together!"),
-        button("New round", () => { if (!isTooEarly()) startRound(); }, "main"),
+        button("New round", startRound, "main"),
         make("div", { class: "row" },
           button("Change names and settings", () => { state.playing = false; save(); show(); }, "quiet"),
           button("Get new questions", getNewQuestions, "quiet"))));
@@ -879,7 +924,6 @@
       timer.classList.toggle("low", timeLeft <= 5);
     }
 
-    let lastTick = performance.now();
     setInterval(() => {
       const now = performance.now();
       // After a pause of the browser, for example on a locked phone, only one second is gone.
@@ -895,13 +939,13 @@
     /* The keys: 1 to 4 for the answers, Space or Enter for the next step */
 
     document.addEventListener("keydown", (event) => {
-      if (event.ctrlKey || event.altKey || event.metaKey || dialog.open || document.body.dataset.view !== "play") return;
       const isStep = event.key === " " || event.key === "Enter";
       if (event.repeat) {
-        // A key that somebody holds down must not go through the questions.
-        if (isStep) event.preventDefault();
+        // A key that somebody holds down must not go through the questions or press a new button.
+        if (isStep && !event.target.matches("input")) event.preventDefault();
         return;
       }
+      if (event.ctrlKey || event.altKey || event.metaKey || dialog.open || document.body.dataset.view !== "play") return;
       const target = isStep
         ? !event.target.closest("button") && main.querySelector("[data-next]")
         : /^[1-4]$/.test(event.key) && main.querySelector(`[data-choice="${event.key}"]:not(:disabled)`);
