@@ -691,13 +691,7 @@ main:focus {
 }
 
 .menu img {
-  height: 7rem;
   margin-block: 0.9rem 0.75rem;
-  object-fit: cover;
-}
-
-.menu .late img {
-  height: auto;
 }
 
 .afternoon div + div {
@@ -716,6 +710,11 @@ main:focus {
 
   .day-bar span + span {
     border-left: 0.25rem solid var(--kitchen);
+  }
+
+  .menu img {
+    height: 9rem;
+    object-fit: cover;
   }
 
   .menu {
