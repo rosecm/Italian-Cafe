@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Christmas Trivia</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#8f2814">
+  <!-- The page makes no requests. website/build.py puts the questions and the fonts into it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%231f4234'/%3E%3Cpath d='m24 6 5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1Z' fill='%23ffd27a'/%3E%3C/svg%3E">
+  <style>/* FONTS */</style>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff4dc;
+      --paper-dark: #f3dfb6;
+      --ink: #2b1610;
+      --cream: #fff0d2;
+      --red: #b5351c;
+      --red-dark: #8f2814;
+      --green: #1f5a41;
+      --green-dark: #173f30;
+      --night: #12221f;
+      --gold: #ffd27a;
+      --line: #8a6a4a;
+      --sign: "Caprasimo", "Cooper Black", Georgia, serif;
+      --text: "Rosario", "Gill Sans", "Trebuchet MS", sans-serif;
+      /* The text grows with the screen, so that a family can read it from the sofa. */
+      font-size: max(106.25%, min(1.4vw, 2.5vh));
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background: var(--night);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(120% 60rem at 50% 0, #31574a, #1b332c 45%, var(--night));
+      color: var(--cream);
+      font: 400 1.0625rem/1.4 var(--text);
+      font-variant-numeric: lining-nums;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+    h1, h2, h3, .sign { font-family: var(--sign); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+    ul, ol { list-style: none; }
+    fieldset { border: 0; min-width: 0; }
+    [hidden] { display: none !important; }
+    [tabindex="-1"]:focus { outline: none; }
+
+    :focus-visible { outline: 0.2rem solid #1d4fb8; outline-offset: 0.15rem; box-shadow: 0 0 0 0.15rem #fff; }
+
+    .unseen {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .awning {
+      flex: none;
+      height: 2rem;
+      background: repeating-linear-gradient(90deg, var(--red) 0 2rem, var(--cream) 2rem 4rem);
+      -webkit-mask: linear-gradient(#000 0 0) top / 100% 1rem no-repeat, radial-gradient(1rem 1rem at 50% 0, #000 97%, #0000) 0 100% / 2rem 1rem repeat-x;
+      mask: linear-gradient(#000 0 0) top / 100% 1rem no-repeat, radial-gradient(1rem 1rem at 50% 0, #000 97%, #0000) 0 100% / 2rem 1rem repeat-x;
+    }
+
+    .lights {
+      flex: none;
+      height: 1.6rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32'%3E%3Cpath d='M0 2q40 14 80 0t80 0' fill='none' stroke='%230c1614' stroke-width='2'/%3E%3Cg opacity='.25'%3E%3Ccircle cx='20' cy='17' r='11' fill='%23ffd27a'/%3E%3Ccircle cx='60' cy='17' r='11' fill='%23ff8a6b'/%3E%3Ccircle cx='100' cy='13' r='11' fill='%23ffd27a'/%3E%3Ccircle cx='140' cy='13' r='11' fill='%238fe0a8'/%3E%3C/g%3E%3Ccircle cx='20' cy='17' r='5' fill='%23ffd27a'/%3E%3Ccircle cx='60' cy='17' r='5' fill='%23ff8a6b'/%3E%3Ccircle cx='100' cy='13' r='5' fill='%23ffd27a'/%3E%3Ccircle cx='140' cy='13' r='5' fill='%238fe0a8'/%3E%3C/svg%3E") 50% 0 / 8rem 1.6rem repeat-x;
+    }
+
+    header, main { width: 100%; max-width: 62rem; margin: 0 auto; padding-inline: max(0.75rem, env(safe-area-inset-left)); }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 0.75rem;
+      padding-block: 0.3rem;
+    }
+
+    h1 { font-size: 1.35rem; color: var(--gold); }
+    [data-view="setup"] header { justify-content: center; text-align: center; }
+    [data-view="setup"] h1 { font-size: clamp(2.1rem, 9vw, 3.4rem); }
+
+    main { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 0.75rem; }
+
+    /* Buttons */
+
+    button {
+      min-width: 3rem;
+      min-height: 3rem;
+      padding: 0.4rem 1rem;
+      border: 0.125rem solid transparent;
+      border-radius: 0.7rem;
+      background: var(--green);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover { background: var(--green-dark); }
+    button:disabled { cursor: default; }
+    button.main { min-height: 3.8rem; background: var(--red); font: 400 1.5rem/1.1 var(--sign); box-shadow: 0 0.2rem 0 #5f170a; }
+    button.main:hover { background: var(--red-dark); }
+    button.main:disabled { background: #6b5a50; box-shadow: none; }
+    button.quiet { border-color: currentcolor; background: none; color: inherit; }
+    button.quiet:hover { background: rgb(128 90 50 / 0.22); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .row.apart { justify-content: space-between; }
+
+    /* The paper cards */
+
+    .card { padding: clamp(0.85rem, 3vw, 1.5rem); border-radius: 1rem; background: var(--paper); color: var(--ink); box-shadow: 0 0.35rem 0 rgb(0 0 0 / 0.3); }
+    .card h2 { font-size: 1.4rem; }
+    .stack { display: grid; gap: 1rem; }
+    .stack > * { min-width: 0; }
+
+    /* Settings */
+
+    legend { margin-bottom: 0.4rem; font-weight: 700; }
+    .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.5rem; }
+    .options.topics { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); }
+    .options.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+    .option { position: relative; display: block; cursor: pointer; }
+    .option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .option .face {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 100%;
+      min-height: 3rem;
+      padding: 0.35rem 0.7rem;
+      border: 0.125rem solid var(--line);
+      border-radius: 0.7rem;
+      background: #fffaf0;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .topics .face { justify-content: flex-start; text-align: left; }
+    .face .count { margin-left: auto; font-size: 0.9rem; }
+    .option input:checked + .face { border-color: var(--green); background: var(--green); color: #fff; font-weight: 600; }
+    .option input:focus-visible + .face { outline: 0.2rem solid #1d4fb8; outline-offset: 0.15rem; }
+    .box { flex: none; width: 1.3rem; height: 1.3rem; border: 0.125rem solid currentcolor; border-radius: 0.3rem; }
+    .box path { opacity: 0; }
+    input:checked + .face .box path { opacity: 1; }
+    svg { fill: none; stroke: currentcolor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .players { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .players li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .players input { flex: 1 1 7rem; width: 7rem; min-width: 0; min-height: 3rem; padding: 0.3rem 0.7rem; border: 0.125rem solid var(--line); border-radius: 0.7rem; background: #fffaf0; color: var(--ink); font: inherit; }
+    .players input::placeholder { color: #6d5443; opacity: 1; }
+    .players button { flex: none; padding: 0.2rem; }
+    .players button svg { display: block; width: 1.3rem; height: 1.3rem; margin: auto; }
+    .players output { flex: none; min-width: 2rem; font-size: 1.4rem; font-weight: 700; text-align: center; }
+    .players .everyone { flex: 1; font-weight: 700; }
+
+    .bottom { position: sticky; bottom: 0; z-index: 2; padding: 0.6rem 0 max(0.6rem, env(safe-area-inset-bottom)); }
+    .bottom button { width: 100%; }
+
+    dialog {
+      width: min(52rem, 100vw - 1rem);
+      max-width: none;
+      max-height: calc(100vh - 1rem);
+      max-height: calc(100dvh - 1rem);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 1rem;
+      background: var(--paper);
+      color: var(--ink);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop { background: rgb(5 12 10 / 0.75); }
+    dialog > div { padding: clamp(0.85rem, 3vw, 1.5rem); padding-bottom: 0; }
+    dialog .bottom { background: var(--paper); }
+
+    /* The game */
+
+    .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.4rem; }
+    .scores li { min-width: 0; padding: 0.2rem 0.5rem; border: 0.125rem solid rgb(255 240 210 / 0.45); border-radius: 0.7rem; text-align: center; line-height: 1.2; }
+    .scores .name { display: block; overflow: hidden; font-size: 0.95rem; text-overflow: ellipsis; white-space: nowrap; }
+    .scores b { font-size: 1.25rem; }
+    .scores [aria-current] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+
+    .turn { color: var(--red-dark); font-size: 1.35rem; }
+    .tags { font-size: 0.95rem; }
+    .question { display: grid; gap: 0.8rem; }
+    .question > * { min-width: 0; }
+    .question h2 { font: 600 clamp(1.3rem, 1.1rem + 1.1vw, 1.9rem)/1.25 var(--text); }
+
+    .timer { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+    .timer span { min-width: 1.6rem; font-size: 1.25rem; text-align: right; }
+    .timer div { flex: 1; height: 0.7rem; border-radius: 1rem; background: var(--paper-dark); overflow: hidden; }
+    .timer i { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+    .timer.low span { color: var(--red-dark); }
+    .timer.low i { background: var(--red); }
+
+    .choices { display: grid; gap: 0.6rem; }
+    .choices button {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      height: 100%;
+      min-height: 3.5rem;
+      border-color: var(--line);
+      background: #fffaf0;
+      color: var(--ink);
+      font-size: 1.2rem;
+      line-height: 1.2;
+      text-align: left;
+    }
+    .choices button:not(:disabled):hover { background: var(--paper-dark); }
+    .choices .mark { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--paper-dark); font-weight: 700; }
+    .choices .mark svg { width: 1.3rem; height: 1.3rem; }
+    .choices button:disabled { border-color: #d8c49d; color: #5b4538; }
+    .choices button.right { border-color: var(--green); background: var(--green); color: #fff; }
+    .choices button.wrong { border-color: var(--red-dark); background: var(--red-dark); color: #fff; }
+    .choices .right .mark, .choices .wrong .mark { background: #fff; color: var(--ink); }
+
+    .result { display: grid; gap: 0.4rem; padding: 0.8rem 1rem; border: 0.2rem solid var(--line); border-radius: 0.8rem; background: #fffaf0; scroll-margin: 6rem; }
+    .result.right { border-color: var(--green); }
+    .result.wrong { border-color: var(--red-dark); }
+    .result h3 { font-size: 1.4rem; }
+    .result h3 span { font-family: var(--text); font-weight: 700; }
+    .result.right h3 { color: var(--green); }
+    .result.wrong h3 { color: var(--red-dark); }
+    .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .judge .yes { background: var(--green); box-shadow: 0 0.2rem 0 #0c2a1e; }
+    .judge .yes:hover { background: var(--green-dark); }
+
+    @media (max-width: 480px) {
+      [data-view="play"] h1, [data-view="end"] h1 { font-size: 1.05rem; }
+      header .row { flex-wrap: nowrap; }
+      header button { padding-inline: 0.7rem; }
+    }
+
+    @media (min-width: 760px) {
+      .choices { grid-template-columns: 1fr 1fr; }
+      .question .bottom { position: static; padding: 0; }
+      .done { grid-template-columns: 1fr minmax(13rem, 0.4fr); gap: 0.8rem; }
+      .done .bottom button { height: 100%; }
+      .done .judge { grid-template-columns: 1fr; height: 100%; }
+    }
+
+    /* The end */
+
+    .ranking { display: grid; gap: 0.5rem; }
+    .ranking li { display: flex; align-items: center; gap: 0.8rem; padding: 0.4rem 0.9rem; border-radius: 0.7rem; background: var(--paper-dark); font-size: 1.2rem; }
+    .ranking .place { flex: none; width: 2.6rem; font: 400 1.5rem/1.2 var(--sign); }
+    .ranking .name { flex: 1; min-width: 0; }
+    .ranking b { flex: none; }
+    .ranking .first { background: var(--gold); font-size: 1.45rem; }
+    .card h2.cheer { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); color: var(--red-dark); text-align: center; }
+
+    .confetti { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+    .confetti i { position: absolute; top: -2rem; width: 0.7rem; height: 1rem; border-radius: 0.15rem; animation: fall 4s cubic-bezier(0.3, 0.3, 0.7, 1) both; }
+    @keyframes fall { to { transform: translate(var(--drift), 115vh) rotate(var(--spin)); } }
+    @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+  </style>
+</head>
+<body data-view="setup">
+  <div class="awning" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"></div>
+  <header>
+    <h1>Christmas Trivia</h1>
+    <div class="row" id="tools" hidden>
+      <button class="quiet" type="button" id="open-scores">Scores</button>
+      <button class="quiet" type="button" id="open-settings">Settings</button>
+    </div>
+  </header>
+  <main id="main"><noscript><p class="card">This game needs JavaScript.</p></noscript></main>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <p class="unseen" id="status" role="status"></p>
+
+  <script id="questions" type="application/json">[]</script>
+  <script>
+    "use strict";
+
+    const QUESTIONS = JSON.parse(document.getElementById("questions").textContent);
+    // A topic without questions stays hidden.
+    const TOPIC_NAMES = {
+      "die-hard": "Die Hard",
+      "home-alone": "Home Alone",
+      "christmas-movies": "Christmas movies",
+      "christmas-traditions": "Christmas traditions and songs",
+      "italy": "Italy",
+      "food": "Food and drink",
+      "places": "World places",
+      "history": "History",
+      "science": "Science and nature",
+      "music": "Music",
+      "animals": "Animals",
+      "movies-tv": "Movies and TV",
+      "video-games": "Video games",
+    };
+    const TOPICS = [...new Set([...Object.keys(TOPIC_NAMES), ...QUESTIONS.map((question) => question.topic)])]
+      .filter((topic) => QUESTIONS.some((question) => question.topic === topic));
+    const LEVEL_NAMES = { easy: "Easy", medium: "Medium", hard: "Hard" };
+    const OPTIONS = {
+      level: [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["mix", "Mix"]],
+      choices: [[4, "4"], [3, "3"], [2, "2"], [1, "1: say it aloud"]],
+      length: [[5, "5"], [10, "10"], [20, "20"], [0, "Endless"]],
+      timer: [[0, "Off"], [15, "15 s"], [30, "30 s"], [60, "60 s"]],
+      turns: [[1, "Players or teams take turns"], [0, "One group, no turns"]],
+    };
+    const MAX_PLAYERS = 8;
+    const STORAGE_KEY = "cafe-trivia";
+    const ICONS = {
+      yes: "M4 13l5 5L20 6",
+      no: "M5 5l14 14M19 5L5 19",
+      plus: "M12 4v16M4 12h16",
+      minus: "M4 12h16",
+    };
+
+    const main = document.getElementById("main");
+    const dialog = document.getElementById("dialog");
+    const statusLine = document.getElementById("status");
+
+    /* The state. A reload keeps the settings, the names, the scores and the used questions, and shows a new question. */
+
+    const newPlayer = (name = "") => ({ name, score: 0, asked: 0 });
+
+    function freshState() {
+      return {
+        level: "mix", choices: 4, length: 5, timer: 0, turns: 1,
+        topicsOff: [], used: [],
+        players: [newPlayer(), newPlayer()], group: newPlayer("Everyone"),
+        playing: false, finished: false,
+        last: -1, // The index of the player who answered the last question
+      };
+    }
+
+    function loadState() {
+      const state = freshState();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        const count = (value) => (Number.isInteger(value) && value >= 0 ? value : 0);
+        const player = (value) => ({
+          name: String(value.name || "").slice(0, 16), score: count(value.score), asked: count(value.asked),
+        });
+        for (const [key, options] of Object.entries(OPTIONS)) {
+          if (options.some(([value]) => value === saved[key])) state[key] = saved[key];
+        }
+        for (const key of ["topicsOff", "used"]) if (Array.isArray(saved[key])) state[key] = saved[key].map(String);
+        if (Array.isArray(saved.players) && saved.players.length) {
+          state.players = saved.players.slice(0, MAX_PLAYERS).map(player);
+        }
+        if (saved.group) state.group = { ...player(saved.group), name: "Everyone" };
+        state.playing = saved.playing === true;
+        state.finished = saved.finished === true;
+        if (Number.isInteger(saved.last)) state.last = Math.max(-1, Math.min(saved.last, state.players.length - 1));
+      } catch {
+        return freshState();
+      }
+      return state;
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // The game also works without the storage.
+      }
+    }
+
+    let state = loadState();
+    let current = null; // The question on the screen: { question, order, answered, picked, isRight, isOpen, player }
+    let shownAt = 0;
+    let timeLeft = 0;
+
+    const players = () => (state.turns ? state.players : [state.group]);
+    const nameOf = (player) => player.name.trim() || `Player ${players().indexOf(player) + 1 || ""}`;
+    const isLevel = (question) => state.level === "mix" || state.level === question.level;
+    const fits = (question) => !state.topicsOff.includes(question.topic) && isLevel(question);
+    const isNew = (question) => !state.used.includes(question.id);
+
+    /** Returns the player who has the next question, or undefined at the end of the round. */
+    function nextPlayer() {
+      const all = players();
+      for (let step = 1; step <= all.length; step++) {
+        const player = all[(state.last + step) % all.length];
+        if (!state.length || player.asked < state.length) return player;
+      }
+      return undefined;
+    }
+
+    /* Small helpers for the page */
+
+    function make(tag, attributes = {}, ...children) {
+      const element = document.createElement(tag);
+      for (const [key, value] of Object.entries(attributes)) {
+        if (key.startsWith("on")) element.addEventListener(key.slice(2), value);
+        else if (value === true) element.setAttribute(key, "");
+        else if (value !== false && value !== undefined) element.setAttribute(key, value);
+      }
+      element.append(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
+      return element;
+    }
+
+    function icon(name, className = "") {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      if (className) svg.setAttribute("class", className);
+      path.setAttribute("d", ICONS[name]);
+      svg.append(path);
+      return svg;
+    }
+
+    const button = (label, onclick, className = "", more = {}) =>
+      make("button", { type: "button", class: className || undefined, onclick, ...more }, label);
+    const unseen = (text) => make("span", { class: "unseen" }, text);
+    const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+    function shuffle(list) {
+      const result = [...list];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+
+    /** Returns the items that pass the test, or all items when no item passes it. */
+    function prefer(list, test) {
+      const better = list.filter(test);
+      return better.length ? better : list;
+    }
+
+    /* The settings */
+
+    function radios(key, title, className = "") {
+      return make("fieldset", {},
+        make("legend", {}, title),
+        make("div", { class: `options ${className}` }, OPTIONS[key].map(([value, label]) =>
+          make("label", { class: "option" },
+            make("input", {
+              type: "radio", name: key, value, checked: state[key] === value,
+              onchange: () => { state[key] = value; save(); updateCounts(); },
+            }),
+            make("span", { class: "face" }, label)))));
+    }
+
+    function topicBoxes() {
+      const setAll = (isOn) => {
+        state.topicsOff = isOn ? [] : [...TOPICS];
+        for (const box of document.querySelectorAll(".topics input")) box.checked = isOn;
+        save();
+        updateCounts();
+      };
+      return make("fieldset", {},
+        make("legend", {}, "Topics and new questions"),
+        make("div", { class: "options topics" }, TOPICS.map((topic) =>
+          make("label", { class: "option" },
+            make("input", {
+              type: "checkbox", value: topic, checked: !state.topicsOff.includes(topic),
+              onchange: (event) => {
+                state.topicsOff = state.topicsOff.filter((other) => other !== topic);
+                if (!event.target.checked) state.topicsOff.push(topic);
+                save();
+                updateCounts();
+              },
+            }),
+            make("span", { class: "face" }, icon("yes", "box"), TOPIC_NAMES[topic] || topic,
+              make("span", { class: "count", "data-topic": topic }))))),
+        make("div", { class: "row", style: "margin-top: 0.5rem" },
+          button("All topics", () => setAll(true), "quiet"),
+          button("No topics", () => setAll(false), "quiet")));
+    }
+
+    /** Writes the number of new questions beside each topic and below the topics. */
+    function updateCounts() {
+      const left = QUESTIONS.filter((question) => isLevel(question) && isNew(question));
+      for (const element of document.querySelectorAll("[data-topic]")) {
+        const count = left.filter((question) => question.topic === element.dataset.topic).length;
+        element.replaceChildren(String(count), unseen(" new questions"));
+      }
+      const hasTopics = TOPICS.some((topic) => !state.topicsOff.includes(topic));
+      for (const element of document.querySelectorAll("[data-left]")) {
+        element.textContent = hasTopics ? `${plural(left.filter(fits).length, "new question")} in the chosen topics`
+          : "Choose at least one topic";
+      }
+      const start = document.getElementById("start");
+      if (start) start.disabled = !hasTopics;
+    }
+
+    function settingsForm() {
+      const remove = make("div", { class: "row" });
+      const first = button("Delete everything", () => {
+        remove.replaceChildren(
+          make("strong", {}, "Delete the names, the scores and the settings?"),
+          button("Yes, delete everything", deleteEverything),
+          button("No", () => { remove.replaceChildren(first); first.focus(); }, "quiet"));
+        remove.querySelector("button").focus();
+      }, "quiet");
+      remove.append(first);
+      return [
+        topicBoxes(),
+        make("p", { "data-left": true, role: "status" }),
+        radios("level", "Difficulty"),
+        radios("choices", "Number of choices"),
+        radios("length", state.turns ? "Questions for each player in a round" : "Questions in a round"),
+        radios("timer", "Time for each question"),
+        make("div", { class: "row apart" },
+          make("p", {}, `The game has ${QUESTIONS.length} questions.`),
+          button("Get new questions", getNewQuestions, "quiet")),
+        remove,
+      ];
+    }
+
+    /** Loads the page again. The changing address goes around the caches of the browser and of the host. */
+    function getNewQuestions() {
+      location.replace(`${location.href.split(/[?#]/)[0]}?v=${Date.now()}`);
+    }
+
+    function deleteEverything() {
+      state = freshState();
+      current = null;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // There is no storage.
+      }
+      dialog.close();
+      show();
+    }
+
+    function playersForm(withScores) {
+      const list = make("ul", { class: "players" });
+      const add = button("Add a player or team", () => {
+        // A new player gets as many questions as the others from now on.
+        const asked = Math.min(...state.players.map((player) => player.asked));
+        state.players.push({ ...newPlayer(), asked });
+        update();
+        list.lastElementChild.querySelector("input").focus();
+      }, "quiet");
+      const smallButton = (name, label, onclick) =>
+        make("button", { type: "button", class: "quiet", "aria-label": label, onclick }, icon(name));
+
+      function update() {
+        list.replaceChildren(...players().map((player, index) => {
+          const score = make("output", {}, String(player.score));
+          const change = (step) => () => {
+            player.score = Math.max(0, player.score + step);
+            score.textContent = player.score;
+            save();
+          };
+          return make("li", {},
+            state.turns
+              ? make("input", {
+                type: "text", value: player.name, placeholder: `Player ${index + 1}`, maxlength: 16,
+                "aria-label": `Name of player or team ${index + 1}`, autocomplete: "off",
+                oninput: (event) => { player.name = event.target.value; save(); },
+              })
+              : make("span", { class: "everyone" }, player.name),
+            withScores && [
+              smallButton("minus", `One point less for ${nameOf(player)}`, change(-1)),
+              score,
+              smallButton("plus", `One point more for ${nameOf(player)}`, change(1)),
+            ],
+            state.turns && state.players.length > 1
+              && smallButton("no", `Remove ${nameOf(player)}`, () => {
+                state.players.splice(index, 1);
+                if (index <= state.last) state.last--;
+                update();
+                add.focus();
+              }));
+        }));
+        add.hidden = !state.turns || state.players.length >= MAX_PLAYERS;
+        save();
+      }
+
+      update();
+      return make("div", { class: "stack", style: "gap: 0.5rem" }, list, make("div", { class: "row" }, add));
+    }
+
+    /* The dialogs. The timer stops while a dialog is open. */
+
+    let before = {}; // The settings when the dialog opened
+
+    function openDialog(title, content) {
+      before = { choices: state.choices, timer: state.timer };
+      dialog.replaceChildren(make("div", { class: "stack" },
+        make("h2", { id: "dialog-title", tabindex: -1 }, title), content,
+        make("div", { class: "bottom" }, button("Back to the game", () => dialog.close(), "main"))));
+      updateCounts();
+      dialog.showModal();
+      document.getElementById("dialog-title").focus();
+      dialog.scrollTop = 0;
+    }
+
+    document.getElementById("open-scores").addEventListener("click", () =>
+      openDialog("Scores", [playersForm(true), !state.finished && make("div", { class: "row" },
+        button("Finish the round now", () => { state.finished = true; dialog.close(); }, "quiet"))]));
+    document.getElementById("open-settings").addEventListener("click", () => openDialog("Settings", settingsForm()));
+
+    dialog.addEventListener("close", () => {
+      dialog.replaceChildren();
+      if (!state.playing) return;
+      if (!current || !current.answered) {
+        // The open question can be from a topic or a level that is now off.
+        if (!current || !fits(current.question)) nextQuestion();
+        else {
+          if (state.choices !== before.choices) current.order = orderChoices(current.question);
+          if (state.timer !== before.timer) timeLeft = state.timer;
+        }
+      }
+      show();
+    });
+
+    /* The round */
+
+    function startRound() {
+      for (const player of [...state.players, state.group]) Object.assign(player, { score: 0, asked: 0 });
+      Object.assign(state, { playing: true, finished: false, last: -1 });
+      nextQuestion();
+    }
+
+    /** Puts the choices in a random order. With one choice, the players say the answer aloud. */
+    function orderChoices(question) {
+      return shuffle([question.a, ...shuffle(question.w).slice(0, state.choices - 1)]);
+    }
+
+    /** Takes a new question from the chosen topics. Without one, "current" is null. */
+    function draw() {
+      const old = current && current.question;
+      let list = QUESTIONS.filter((question) => fits(question) && isNew(question));
+      if (old) {
+        list = prefer(list, (question) => question.a !== old.a);
+        list = prefer(list, (question) => question.topic !== old.topic);
+      }
+      current = null;
+      if (list.length) {
+        // First the topic and then the question, so that each topic comes equally often.
+        const topic = pickOne([...new Set(list.map((question) => question.topic))]);
+        const question = pickOne(list.filter((other) => other.topic === topic));
+        current = { question, order: orderChoices(question), answered: false };
+        state.used.push(question.id);
+      }
+      timeLeft = state.timer;
+    }
+
+    function nextQuestion() {
+      if (!state.finished && nextPlayer()) draw();
+      else current = null;
+      save();
+      show();
+    }
+
+    /** Protects against a double tap, which can hit a button of the next view. */
+    const isTooEarly = () => performance.now() - shownAt < 350;
+
+    function addPoint(isRight) {
+      const { player } = current;
+      player.asked++;
+      if (isRight) player.score++;
+      current.isRight = isRight;
+      if (players().includes(player)) state.last = players().indexOf(player);
+      save();
+    }
+
+    /** Shows the answer. "picked" is null when the time is over or when the players say the answer aloud. */
+    function answer(picked) {
+      Object.assign(current, { answered: true, picked, isOpen: state.choices === 1, player: nextPlayer() });
+      if (!current.isOpen) addPoint(picked === current.question.a);
+      show();
+    }
+
+    function judge(isRight) {
+      if (isTooEarly()) return;
+      addPoint(isRight);
+      statusLine.textContent = isRight ? `One point for ${nameOf(current.player)}.` : "No point.";
+      nextQuestion();
+    }
+
+    /* The views */
+
+    function show(isFirst = false) {
+      const isAnswer = current && current.answered;
+      const isEnd = state.finished || (!isAnswer && !nextPlayer());
+      const view = !state.playing ? "setup" : isEnd ? "end" : "play";
+      document.body.dataset.view = view;
+      document.getElementById("tools").hidden = view === "setup";
+      shownAt = performance.now();
+      ({ setup: showSetup, play: showPlay, end: showEnd })[view]();
+      updateCounts();
+      if (isFirst) return;
+      const target = main.querySelector("[data-focus]");
+      if (target) target.focus({ preventScroll: true });
+      if (isAnswer && view === "play") main.querySelector(".result").scrollIntoView({ block: "nearest" });
+      else scrollTo(0, 0);
+    }
+
+    function showSetup() {
+      const setup = make("div", { class: "card stack" });
+      const update = () => setup.replaceChildren(
+        radios("turns", "Who plays?", "wide"),
+        ...(state.turns ? [make("div", {}, make("h2", { style: "margin-bottom: 0.4rem" }, "Names"), playersForm(false))] : []),
+        ...settingsForm());
+      setup.addEventListener("change", (event) => {
+        if (event.target.name !== "turns") return;
+        update();
+        updateCounts();
+        setup.querySelector("input[name=turns]:checked").focus();
+      });
+      update();
+      main.replaceChildren(setup,
+        make("div", { class: "bottom" }, button("Start the round", startRound, "main", { id: "start" })));
+    }
+
+    function scoreList(active) {
+      return make("ul", { class: "scores", "aria-label": "Scores" }, players().map((player) =>
+        make("li", { "aria-current": state.turns && player === active ? "true" : undefined },
+          make("span", { class: "name" }, nameOf(player)), make("b", {}, String(player.score)), unseen(" points"))));
+    }
+
+    function showPlay() {
+      if (!current) return showEmpty();
+      const { question, answered } = current;
+      const player = answered ? current.player : nextPlayer();
+      const isOpen = answered ? current.isOpen : state.choices === 1;
+      const total = state.length * players().length;
+      const asked = players().reduce((sum, other) => sum + other.asked, 0);
+      const number = `Question ${answered && !isOpen ? asked : asked + 1}${total ? ` of ${total}` : ""}`;
+      const topic = TOPIC_NAMES[question.topic] || question.topic;
+
+      main.replaceChildren(scoreList(player), make("section", { class: "card question", "aria-label": number },
+        make("div", { class: "row apart" },
+          make("p", { class: "sign turn" }, state.turns ? `${nameOf(player)}, your turn!` : "All together!"),
+          make("p", { class: "tags" }, `${number} - ${topic} - ${LEVEL_NAMES[question.level]}`)),
+        make("h2", { tabindex: -1, "data-focus": !answered }, question.q),
+        !answered && state.timer > 0 && make("div", { class: "timer", id: "timer", role: "timer" },
+          make("span", {}), make("div", {}, make("i"))),
+        !isOpen && choiceList(),
+        answered && resultBox(),
+        !answered && isOpen && make("div", { class: "bottom" },
+          button("Show the answer", () => { if (!isTooEarly()) answer(null); }, "main", { "data-next": true })),
+        !answered && make("div", { class: "row apart" },
+          button("Skip this question", () => { if (!isTooEarly()) nextQuestion(); }, "quiet"),
+          make("p", { "data-left": true }))));
+      updateTimer();
+    }
+
+    function choiceList() {
+      const { question, order, answered, picked } = current;
+      return make("ol", { class: "choices" }, order.map((choice, index) => {
+        const isRight = answered && choice === question.a;
+        const isWrong = answered && choice === picked && !isRight;
+        return make("li", {}, make("button", {
+          type: "button", disabled: answered, class: isRight ? "right" : isWrong ? "wrong" : undefined,
+          "data-choice": index + 1,
+          onclick: () => { if (!isTooEarly()) answer(choice); },
+        },
+        make("span", { class: "mark", "aria-hidden": "true" }, isRight ? icon("yes") : isWrong ? icon("no") : String(index + 1)),
+        make("span", {}, choice, isRight && unseen(", the right answer"), isWrong && unseen(", your answer, wrong"))));
+      }));
+    }
+
+    function resultBox() {
+      const { question, isRight, isOpen, picked } = current;
+      const word = isOpen ? "" : isRight ? "Right! " : picked === null ? "Time is over. " : "Not right. ";
+      const text = make("div", { class: `result ${isOpen ? "" : isRight ? "right" : "wrong"}` },
+        make("h3", { tabindex: -1, "data-focus": true }, word, make("span", {}, `The answer: ${question.a}`)),
+        make("p", {}, question.fact));
+      const next = isOpen
+        ? make("div", { class: "judge" },
+          button("We got it", () => judge(true), "main yes", { "data-choice": 1 }),
+          button("Not this time", () => judge(false), "main", { "data-choice": 2 }))
+        : button(nextPlayer() ? "Next" : "Show the result", () => { if (!isTooEarly()) nextQuestion(); }, "main", { "data-next": true });
+      return make("div", { class: "done stack" }, text, make("div", { class: "bottom" }, next));
+    }
+
+    function showEmpty() {
+      const hasTopics = QUESTIONS.some(fits);
+      main.replaceChildren(scoreList(nextPlayer()), make("section", { class: "card stack" },
+        make("h2", { tabindex: -1, "data-focus": true }, hasTopics ? "You have used all questions here" : "There are no questions here"),
+        make("p", {}, hasTopics
+          ? "Choose other topics or another level, get new questions, or play the same questions again."
+          : "Open the settings and choose other topics or another level."),
+        make("div", { class: "row" },
+          button("Change the settings", () => document.getElementById("open-settings").click()),
+          hasTopics && button("Play them again", () => {
+            state.used = state.used.filter((id) => !QUESTIONS.some((question) => question.id === id && fits(question)));
+            nextQuestion();
+          }),
+          button("Get new questions", getNewQuestions, "quiet"),
+          button("Finish the round now", () => { state.finished = true; nextQuestion(); }, "quiet"))));
+    }
+
+    function showEnd() {
+      const ranked = [...players()].sort((a, b) => b.score - a.score);
+      const best = ranked[0];
+      const names = ranked.filter((player) => player.score === best.score).map(nameOf);
+      const title = !state.turns ? `You got ${best.score} of ${best.asked}!`
+        : names.length === 1 ? `${names[0]} wins!`
+          : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]} share first place!`;
+      main.replaceChildren(make("section", { class: "card stack" },
+        make("h2", { class: "cheer", tabindex: -1, "data-focus": true }, title),
+        state.turns ? make("ol", { class: "ranking" }, ranked.map((player) => {
+          const place = 1 + ranked.filter((other) => other.score > player.score).length;
+          return make("li", { class: place === 1 ? "first" : undefined },
+            make("span", { class: "place" }, unseen("Place "), `${place}.`),
+            make("span", { class: "name" }, nameOf(player)), make("b", {}, plural(player.score, "point")));
+        })) : make("p", { style: "text-align: center" }, "Well done, all together!"),
+        button("New round", () => { if (!isTooEarly()) startRound(); }, "main"),
+        make("div", { class: "row" },
+          button("Change names and settings", () => { state.playing = false; save(); show(); }, "quiet"),
+          button("Get new questions", getNewQuestions, "quiet"))));
+      throwConfetti();
+    }
+
+    function throwConfetti() {
+      document.querySelector(".confetti")?.remove();
+      const colors = ["#ffd27a", "#b5351c", "#3f9a6d", "#fff0d2", "#e98b3a"];
+      const box = make("div", { class: "confetti", "aria-hidden": "true" }, Array.from({ length: 70 }, (_, index) =>
+        make("i", {
+          style: `left: ${Math.random() * 100}%; background: ${colors[index % colors.length]}; `
+            + `animation-delay: ${Math.random() * 1.8}s; --drift: ${Math.random() * 12 - 6}rem; --spin: ${Math.random() * 1440 - 720}deg`,
+        })));
+      document.body.append(box);
+      setTimeout(() => box.remove(), 6000);
+    }
+
+    /* The timer */
+
+    function updateTimer() {
+      const timer = document.getElementById("timer");
+      if (!timer) return;
+      timer.querySelector("span").textContent = Math.max(0, Math.ceil(timeLeft));
+      timer.querySelector("i").style.width = `${Math.max(0, timeLeft / state.timer) * 100}%`;
+      timer.classList.toggle("low", timeLeft <= 5);
+    }
+
+    let lastTick = performance.now();
+    setInterval(() => {
+      const now = performance.now();
+      // After a pause of the browser, for example on a locked phone, only one second is gone.
+      const passed = Math.min(1, (now - lastTick) / 1000);
+      lastTick = now;
+      if (!document.getElementById("timer") || dialog.open) return;
+      if (timeLeft > 10 && timeLeft - passed <= 10) statusLine.textContent = "10 seconds left";
+      timeLeft -= passed;
+      updateTimer();
+      if (timeLeft <= 0) answer(null);
+    }, 200);
+
+    /* The keys: 1 to 4 for the answers, Space or Enter for the next step */
+
+    document.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.altKey || event.metaKey || dialog.open || document.body.dataset.view !== "play") return;
+      const isStep = event.key === " " || event.key === "Enter";
+      if (event.repeat) {
+        // A key that somebody holds down must not go through the questions.
+        if (isStep) event.preventDefault();
+        return;
+      }
+      const target = isStep
+        ? !event.target.closest("button") && main.querySelector("[data-next]")
+        : /^[1-4]$/.test(event.key) && main.querySelector(`[data-choice="${event.key}"]:not(:disabled)`);
+      if (!target) return;
+      event.preventDefault();
+      target.click();
+    });
+
+    if (state.playing && !state.finished && nextPlayer()) draw();
+    save();
+    show(true);
+  </script>
+</body>
+</html>

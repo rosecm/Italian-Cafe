@@ -8,6 +8,7 @@ To see the site, start a web server in the folder:
 
 The page works below any path, because all its links are relative.
 """
+import base64
 import hashlib
 import json
 import re
@@ -96,6 +97,26 @@ def build(output):
     (output / "index.html").write_text(page.lstrip(), encoding="utf-8", newline="\n")
 
 
+def build_trivia(output):
+    """Puts the questions and the fonts into the one page of the trivia game. The page makes no requests."""
+    questions = []
+    for path in sorted((ROOT / "trivia" / "questions").glob("batch-*.json")):
+        questions += json.loads(path.read_text(encoding="utf-8"))
+    data = json.dumps(questions, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    fonts = ""
+    for family, name in (("Caprasimo", "Caprasimo-Regular"), ("Rosario", "Rosario-Variable")):
+        font = base64.b64encode((output / "assets" / "fonts" / f"{name}.woff2").read_bytes()).decode()
+        fonts += (f'@font-face {{ font-family: "{family}"; font-weight: 300 700; '
+                  f'src: url("data:font/woff2;base64,{font}") format("woff2"); }}\n')
+    page = (ROOT / "trivia" / "index.html").read_text(encoding="utf-8")
+    for mark, text in (('type="application/json">[]<', f'type="application/json">{data}<'), ("/* FONTS */", fonts)):
+        if page.count(mark) != 1:
+            raise ValueError(f"trivia/index.html must have this text one time: {mark}")
+        page = page.replace(mark, text)
+    (output / "trivia").mkdir()
+    (output / "trivia" / "index.html").write_text(page, encoding="utf-8", newline="\n")
+
+
 class PageReader(HTMLParser):
     """Collects the data that check_page needs."""
 
@@ -161,6 +182,7 @@ def main():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
     build(OUTPUT)
+    build_trivia(OUTPUT)
     errors = check_page(OUTPUT)
     for error in errors:
         print(f"index.html: {error}")
