@@ -632,28 +632,25 @@ main:focus {
   font-weight: 700;
 }
 
-.rides {
+.ride {
   display: grid;
-  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.rides h3 {
-  margin: 1.25rem 0 0.6rem;
+.ride h3 {
+  margin: 0 0 0.6rem;
 }
 
-@media (min-width: 48rem) {
-  .rides {
-    grid-template-columns: 1fr 1fr;
-  }
+.ride p + h3 {
+  margin-top: 2rem;
 }
 
-@media (min-width: 64rem) {
-  .rides article {
-    display: grid;
-    grid-template-columns: 11fr 9fr;
-    gap: 1.75rem;
-    align-items: end;
+@media (min-width: 40rem) {
+  .ride {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 28rem);
+    align-items: center;
+    justify-content: center;
   }
 }
 
