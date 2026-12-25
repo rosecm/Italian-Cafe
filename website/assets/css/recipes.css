@@ -109,6 +109,7 @@
   gap: 0.5rem;
   padding: 1.2rem;
   background: var(--tile);
+  color: var(--on-light);
   box-shadow: 0 0 0 0.3rem var(--grout);
   outline: 0.13rem solid var(--tile-blue);
   outline-offset: -0.55rem;
@@ -190,6 +191,13 @@
   width: 2.6rem;
   height: 2.6rem;
   margin-left: 0.5rem;
+}
+
+.scene .on-steamer ~ img {
+  --rest: 3.3rem;
+  width: 3.4rem;
+  height: 3.2rem;
+  margin-left: 0.3rem;
 }
 
 .scene .stage {

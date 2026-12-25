@@ -9,6 +9,8 @@
 
 "recipes.json" has the names. The folder "captures/items" has two pictures of each thing from the game, one on black
 and one on white. Git ignores this folder. The difference between both pictures shows which parts are transparent.
+The game made these pictures with 70 and with 55 percent of its light. "light" in "recipes.json" is the percentage for
+one thing. White things need less light and yellow things need more, so that their colours look right.
 """
 import json
 import sys
@@ -21,7 +23,8 @@ HERE = Path(__file__).resolve().parent
 CAPTURES = HERE.parent / "captures" / "items"
 OUTPUT = HERE / "assets" / "img" / "things"
 SIZE = 300
-NORMAL_LIGHT = 70
+LIGHT = 70
+LOW_LIGHT = 55
 
 
 def read(path):
@@ -31,18 +34,20 @@ def read(path):
     return np.where(values <= 0.04045, values / 12.92, ((values + 0.055) / 1.055) ** 2.4)
 
 
-def cut_out(black, white):
+def cut_out(black, white, gain):
     alpha = np.clip(1 - (white - black).mean(axis=2, keepdims=True), 0, 1)
     alpha[alpha < 0.004] = 0
-    light = np.clip(np.divide(black, alpha, out=np.zeros_like(black), where=alpha > 0), 0, 1)
+    light = np.clip(gain * np.divide(black, alpha, out=np.zeros_like(black), where=alpha > 0), 0, 1)
     values = np.where(light <= 0.0031308, light * 12.92, 1.055 * light ** (1 / 2.4) - 0.055)
     image = Image.fromarray((np.dstack([values, alpha]) * 255 + 0.5).astype(np.uint8), "RGBA")
     return image.crop(image.getbbox())
 
 
 def make(name, thing):
-    source = f"{thing['source']}-{thing.get('light', NORMAL_LIGHT)}"
-    image = cut_out(read(CAPTURES / f"{source}-black.png"), read(CAPTURES / f"{source}-white.png"))
+    light = thing.get("light", LIGHT)
+    captured = LOW_LIGHT if light <= LOW_LIGHT else LIGHT
+    black, white = (read(CAPTURES / f"{thing['source']}-{captured}-{color}.png") for color in ("black", "white"))
+    image = cut_out(black, white, light / captured)
     image.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
     path = OUTPUT / f"{name}.webp"
     image.save(path, quality=80, alpha_quality=50, method=6)

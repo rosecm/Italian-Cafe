@@ -6,7 +6,7 @@
     "milk": {"name": "Milk", "source": "item-milk"},
     "flour": {"name": "Flour", "source": "item-flour"},
     "sugar": {"name": "Sugar", "source": "item-sugar"},
-    "butter": {"name": "Butter", "source": "item-butter"},
+    "butter": {"name": "Butter", "source": "item-butter", "light": 95},
     "strawberry": {"name": "Strawberry", "source": "item-strawberry"},
     "strawberry-sliced": {"name": "Sliced strawberries", "source": "item-sliced-strawberries"},
     "hazelnuts": {"name": "Hazelnuts", "source": "item-hazelnuts"},
@@ -60,6 +60,15 @@
     "cornetto": {"name": "Cornetto", "source": "item-cornetto-plated"},
     "cornetto-hazelnut": {"name": "Cornetto alla Nocciola", "source": "item-cornetto-hazelnut-plated"},
 
+    "lemon": {"name": "Lemon", "source": "item-lemon", "light": 95},
+    "lemon-sliced": {"name": "Sliced lemon", "source": "item-lemon-sliced", "light": 95},
+    "milk-steamed": {"name": "Steamed milk", "source": "item-frothed-milk", "light": 55},
+    "cappuccino": {"name": "Cappuccino", "source": "item-coffee-cappuccino", "light": 55},
+    "espresso-lemon": {"name": "Caffe al Limone", "source": "item-coffee-caffe-al-limone", "light": 55},
+    "espresso-chilled": {"name": "Chilled espresso", "source": "item-coffee-chilled-espresso", "light": 55},
+    "espresso-sugar": {"name": "Chilled espresso with sugar", "source": "item-coffee-shakerato-mix", "light": 55},
+    "shakerato": {"name": "Caffe Shakerato", "source": "item-coffee-caffe-shakerato"},
+
     "counter": {"name": "Counter", "source": "appliance-counter"},
     "hob": {"name": "Hob", "source": "appliance-hob"},
     "espresso-machine": {"name": "Espresso Machine", "source": "appliance-espresso-machine", "light": 55},
@@ -68,7 +77,9 @@
     "dish-stand": {"name": "Tiramisu Dish", "source": "appliance-cafe-tiramisu-dish"},
     "large-dish-stand": {"name": "Large Tiramisu Dish", "source": "appliance-cafe-large-tiramisu-dish"},
     "parchment-roll": {"name": "Parchment Roll", "source": "appliance-cafe-parchment-roll"},
-    "silpat-stand": {"name": "Silpat Stand", "source": "appliance-cafe-silpat-stand"}
+    "silpat-stand": {"name": "Silpat Stand", "source": "appliance-cafe-silpat-stand"},
+    "steamer": {"name": "Milk Steamer", "source": "appliance-cafe-milk-steamer"},
+    "steam-wand": {"name": "Commercial Steam Wand", "source": "appliance-cafe-commercial-steam-wand"}
   },
   "groups": [
     {
@@ -175,6 +186,54 @@
       ],
       "upgrades": [
         {"from": "parchment-roll", "to": "silpat-stand", "text": "A mat that you can use again and again, so there is no used paper"}
+      ]
+    },
+    {
+      "id": "coffee",
+      "wall": "siena",
+      "title": "Coffee",
+      "intro": "Guests order coffee beside their dish. As in Italy, nobody asks for a cappuccino after noon.",
+      "recipes": [
+        {
+          "name": "Espresso",
+          "dish": "espresso",
+          "facts": ["Card: needs Tiramisu", "All day"],
+          "steps": [
+            {"do": "wait", "seconds": 3, "on": "espresso-machine", "in": ["cup"], "out": "espresso", "text": "Take a cup from the machine, and put it back in to fill it. Then serve it."}
+          ]
+        },
+        {
+          "name": "Cappuccino",
+          "dish": "cappuccino",
+          "facts": ["Card: needs Espresso", "Only in the morning"],
+          "steps": [
+            {"do": "wait", "seconds": 2, "on": "steamer", "in": ["milk"], "out": "milk-steamed", "text": "Steam the milk. You get the Milk Steamer with the card."},
+            {"do": "grab", "start": "espresso", "in": ["milk-steamed"], "out": "cappuccino", "text": "Pour the milk into an espresso."}
+          ]
+        },
+        {
+          "name": "Caffe al Limone",
+          "dish": "espresso-lemon",
+          "facts": ["Card: needs Espresso", "Only in the evening"],
+          "steps": [
+            {"do": "act", "on": "counter", "in": ["lemon"], "out": "lemon-sliced", "text": "Slice the lemon."},
+            {"do": "grab", "start": "espresso", "in": ["lemon-sliced"], "out": "espresso-lemon", "text": "Add it to an espresso."}
+          ]
+        },
+        {
+          "name": "Caffe Shakerato",
+          "dish": "shakerato",
+          "facts": ["Card: needs Espresso", "Only in the evening"],
+          "steps": [
+            {"do": "wait", "seconds": 3.3, "on": "fridge", "in": ["espresso"], "out": "espresso-chilled", "text": "Chill an espresso."},
+            {"do": "grab", "start": "espresso-chilled", "in": ["sugar"], "out": "espresso-sugar", "text": "Add the sugar."},
+            {"do": "act", "seconds": 1.7, "on": "counter", "in": ["espresso-sugar"], "out": "shakerato", "text": "Knead it until it has foam."}
+          ]
+        }
+      ],
+      "upgrades": [
+        {"from": "steamer", "to": "steam-wand", "text": "Steams milk in 0.7 seconds in place of 2"},
+        {"from": "fridge", "to": "blast-chiller", "text": "Chills an espresso in 1.7 seconds in place of 3.3"}
       ]
     }
   ]
