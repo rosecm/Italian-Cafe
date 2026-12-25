@@ -260,7 +260,22 @@
     @media (max-width: 480px) {
       [data-view="play"] h1, [data-view="end"] h1 { font-size: 1.05rem; }
       header .row { flex-wrap: nowrap; }
+      .choices .rest { display: none; }
       header button { padding-inline: 0.7rem; }
+    }
+
+    /* The bars of a browser on a phone need space. The question and its choices must fit without scrolling. */
+    @media (max-width: 480px) and (max-height: 760px) {
+      [data-view="play"] .lights { display: none; }
+      [data-view="play"] header { padding-block: 0; }
+      [data-view="play"] main { gap: 0.5rem; }
+      .scores li { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding-block: 0; }
+      .scores b { font-size: 1.1rem; }
+      .question { gap: 0.6rem; }
+      .question h2 { line-height: 1.2; }
+      .choices { gap: 0.45rem; }
+      .choices button { min-height: 3rem; padding-block: 0.2rem; }
+      .result { padding: 0.5rem 0.8rem; }
     }
 
     @media (min-width: 760px) {
@@ -624,7 +639,7 @@
 
     document.getElementById("open-scores").addEventListener("click", () =>
       openDialog("Scores", [playersForm(true), !state.finished && make("div", { class: "row" },
-        button("Finish the round now", () => { state.finished = true; dialog.close(); }, "quiet"))]));
+        button("Finish the round now", () => { state.finished = true; save(); dialog.close(); }, "quiet"))]));
     document.getElementById("open-settings").addEventListener("click", () => openDialog("Settings", settingsForm()));
 
     dialog.addEventListener("close", () => {
@@ -780,7 +795,7 @@
       return make("ol", { class: "choices" }, order.map((choice, index) => {
         const isRight = answered && choice === question.a;
         const isWrong = answered && choice === picked && !isRight;
-        return make("li", {}, make("button", {
+        return make("li", { class: answered && !isRight && !isWrong ? "rest" : undefined }, make("button", {
           type: "button", disabled: answered, class: isRight ? "right" : isWrong ? "wrong" : undefined,
           "data-choice": index + 1,
           onclick: () => { if (!isTooEarly()) answer(choice); },
