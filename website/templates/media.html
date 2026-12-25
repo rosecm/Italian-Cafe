@@ -1,18 +1,43 @@
-{# A picture. "evening" is the name of a second picture for the evening look of the page. It must have the same size. #}
+{% set av1 = "video/webm; codecs=av01.0.08M.08" %}
+
 {% macro srcset(picture, type) -%}
 {% for file in picture[type] %}{{ file.url }} {{ file.width }}w{{ ", " if not loop.last }}{% endfor %}
 {%- endmacro %}
 
-{% macro picture(name, alt, sizes, evening=None, first=False) -%}
-{% set day = pictures[name] -%}
+{# A picture. "evening" is the name of a second picture for the evening look of the page. It must have the same size.
+   With "phone", each picture has a version for a small screen. Its name ends with "-phone". #}
+{% macro picture(name, alt, sizes, evening=None, phone=False, first=False) -%}
+{% set small = "(max-width: 40rem)" %}
 <picture>
-{% if evening %}
-  <source media="(prefers-color-scheme: dark)" data-evening type="image/avif" srcset="{{ srcset(pictures[evening], 'avif') }}" sizes="{{ sizes }}">
-  <source media="(prefers-color-scheme: dark)" data-evening type="image/jpeg" srcset="{{ srcset(pictures[evening], 'jpg') }}" sizes="{{ sizes }}">
-{% endif %}
-  <source type="image/avif" srcset="{{ srcset(day, 'avif') }}" sizes="{{ sizes }}">
-  <img src="{{ day.jpg[0].url }}" width="{{ day.width }}" height="{{ day.height }}" alt="{{ alt }}" {{ 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"' }}>
+{% for look, is_evening in [(evening, True), (name, False)] if look %}
+{% for part, is_small in [(look ~ "-phone", True), (look, False)] if phone or not is_small %}
+{% for type, format in [("image/avif", "avif"), ("image/jpeg", "jpg")] if is_evening or is_small or format == "avif" %}
+{% set media = ["(prefers-color-scheme: dark)"] * is_evening + [small] * is_small %}
+  <source{% if media %} media="{{ media | join(' and ') }}"{% endif %}{% if is_evening %} data-evening="{{ small if is_small else 'all' }}"{% endif %} type="{{ type }}" srcset="{{ srcset(pictures[part], format) }}" sizes="{{ sizes }}">
+{% endfor %}
+{% endfor %}
+{% endfor %}
+  <img src="{{ pictures[name].jpg[0].url }}" width="{{ pictures[name].width }}" height="{{ pictures[name].height }}" alt="{{ alt }}" {{ 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"' }}>
 </picture>
+{%- endmacro %}
+
+{# A short clip without sound. The picture is its first frame. site.js shows the video and plays it only on the screen. #}
+{% macro clip(name, alt, sizes, evening=None, phone=False, first=False) -%}
+<div class="clip">
+  {{ picture(name, alt, sizes, evening=evening, phone=phone, first=first) }}
+{% for look, time in [(name, "day"), (evening, "evening")] if look %}
+  <video{% if evening %} data-time="{{ time }}"{% endif %} width="{{ pictures[look].width }}" height="{{ pictures[look].height }}" loop muted playsinline preload="none" tabindex="-1" aria-hidden="true">
+{% if phone %}
+    <source media="(max-width: 40rem)" src="{{ clips[look ~ '-phone'].webm[0].url }}" type="{{ av1 }}">
+    <source media="(max-width: 40rem)" src="{{ clips[look ~ '-phone'].mp4 }}" type="video/mp4">
+{% endif %}
+{% for file in clips[look].webm %}
+    <source{% if not loop.last %} media="(max-width: 48rem)"{% endif %} src="{{ file.url }}" type="{{ av1 }}">
+{% endfor %}
+    <source src="{{ clips[look].mp4 }}" type="video/mp4">
+  </video>
+{% endfor %}
+</div>
 {%- endmacro %}
 
 {# The number tile of a house. The number shows the order of the settings, because each one adds to the one before. #}

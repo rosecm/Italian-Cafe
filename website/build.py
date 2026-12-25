@@ -63,6 +63,15 @@ def list_pictures(folder):
     return pictures
 
 
+def list_clips():
+    """Returns the files of each clip. "clips.json" has the names, and make_clips.py makes the files."""
+    clips = {}
+    for name, spec in json.loads((HERE / "clips.json").read_text(encoding="utf-8")).items():
+        webm = [{"url": f"assets/clips/{name}-{width}.webm", "width": width} for width in sorted(spec["widths"])]
+        clips[name] = {"webm": webm, "mp4": f"assets/clips/{name}.mp4"}
+    return clips
+
+
 def jpeg_size(path):
     data = path.read_bytes()
     position = 2
@@ -76,7 +85,7 @@ def jpeg_size(path):
 
 
 def build(output):
-    shutil.copytree(HERE / "assets", output / "assets", ignore=shutil.ignore_patterns("*.ttf"))
+    shutil.copytree(HERE / "assets", output / "assets", ignore=shutil.ignore_patterns("*.ttf", "*.webp"))
     build_fonts(HERE / "assets" / "fonts", output / "assets" / "fonts")
 
     def versioned(url):
@@ -87,6 +96,7 @@ def build(output):
         loader=FileSystemLoader(HERE / "templates"), undefined=StrictUndefined, autoescape=True,
         trim_blocks=True, lstrip_blocks=True)
     environment.globals["pictures"] = list_pictures(HERE / "assets" / "img")
+    environment.globals["clips"] = list_clips()
     page = environment.get_template("index.html").render(
         site_url=SITE_URL,
         description=DESCRIPTION,
@@ -134,8 +144,8 @@ class PageReader(HTMLParser):
             self.headings.append(int(tag[1]))
         if tag == "img" and not {"alt", "width", "height"} <= attributes.keys():
             self.errors.append(f"an image has no alt, width or height: {attributes.get('src')}")
-        if tag == "video" and not {"poster", "width", "height", "aria-label"} <= attributes.keys():
-            self.errors.append("a video has no poster, width, height or label")
+        if tag == "video" and not {"width", "height", "muted", "loop"} <= attributes.keys():
+            self.errors.append("a clip has no width or height, or it has sound")
         is_link = tag == "a" or attributes.get("rel") == "canonical"
         for key in ("href", "src", "poster"):
             if attributes.get(key):

@@ -1,4 +1,4 @@
-{% from "media.html" import picture, house %}
+{% from "media.html" import picture, clip, house %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,6 +40,11 @@
         <li><a href="#menu">Menu</a></li>
       </ul>
     </nav>
+    <button class="clip-switch" type="button" hidden>
+      <svg class="to-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>
+      <svg class="to-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <span class="label">Pause the clips</span>
+    </button>
     <button class="time-switch" type="button" hidden>
       <svg class="to-evening" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6Z"/></svg>
       <svg class="to-day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
@@ -54,7 +59,7 @@
         <span class="valance" aria-hidden="true">{% for letter in "Italian Cafe" %}<span style="--i: {{ loop.index0 }}">{{ letter if letter != " " }}</span>{% endfor %}</span>
       </h1>
       <div class="view">
-        {{ picture("hero-day", "A rider on a scooter on the cobblestones of the piazza, in front of stucco houses with shutters and flower boxes", "100vw", evening="hero-evening", first=True) }}
+        {{ clip("hero-day", "A rider on a red Vespa drives past the fountain of the piazza. Cafe tables with parasols and stucco houses with shutters are behind the rider.", "100vw", evening="hero-evening", phone=True, first=True) }}
       </div>
       <div class="wall ochre lede">
         <p>A mod for PlateUp! that moves your restaurant to an Italian piazza. Bake cornetti in the morning, serve tiramisu outside, and send the last orders out on a Vespa.</p>
@@ -105,20 +110,14 @@
           </div>
           <p>Takeout orders arrive at a pickup window, away from the queue at the front door. If you miss an order, you lose the payment, but you do not lose a life.</p>
         </div>
-        <ol class="strip">
-          <li>
-            {{ picture("pickup-order", "An order for tiramisu waits outside the pickup window, below a green sign with the word Asporto", "(max-width: 48rem) 92vw, 27rem") }}
-            <p>An order waits at the window.</p>
-          </li>
-          <li>
-            {{ picture("pickup-rider", "A chef puts a plate of tiramisu on the counter, and a rider on a red scooter stops at the window", "(max-width: 48rem) 92vw, 27rem") }}
-            <p>Put the dish on the counter. A rider comes for it.</p>
-          </li>
-          <li>
-            {{ picture("pickup-paid", "The rider has the dish, and five coins appear above the counter", "(max-width: 48rem) 92vw, 27rem") }}
-            <p>The rider pays and drives away.</p>
-          </li>
-        </ol>
+        <div class="pickup">
+          {{ clip("pickup", "A chef brings a plate of tiramisu to the pickup window, below a green sign with the word Asporto. A rider on a red scooter comes for it.", "(max-width: 56rem) 92vw, 52rem") }}
+          <ol>
+            <li>An order waits at the window.</li>
+            <li>Put the dish on the counter. A rider comes for it.</li>
+            <li>The rider pays and drives away.</li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -136,11 +135,11 @@
           </div>
         </div>
         <figure class="screen">
-          {{ picture("ride-split", "The split screen: the restaurant on the left, and a Vespa in the streets of the old town on the right, with a minimap and the tip", "(max-width: 82rem) 96vw, 80rem") }}
+          {{ clip("ride-split", "The split screen: the restaurant on the left, and a Vespa in the streets of the old town on the right, with a minimap and the tip", "(max-width: 82rem) 96vw, 80rem") }}
         </figure>
         <div class="rides">
           <article>
-            {{ picture("ride-free", "Free Ride: the Vespa on a wide street between gardens, with a minimap of the town", "(max-width: 48rem) 92vw, 20rem") }}
+            {{ clip("ride-free", "Free Ride: the Vespa on a wide street between gardens, with a minimap of the town", "(max-width: 48rem) 92vw, 20rem") }}
             <div>
               <h3>Free Ride</h3>
               <p>Find your own way with the minimap. Each day has a new town with a church, a fountain square and a market.</p>
@@ -148,7 +147,7 @@
             </div>
           </article>
           <article>
-            {{ picture("ride-alley", "Alley Run: the Vespa leans to one side between market stalls in a narrow street", "(max-width: 48rem) 92vw, 20rem") }}
+            {{ clip("ride-alley", "Alley Run: the Vespa leans to one side between market stalls in a narrow street", "(max-width: 48rem) 92vw, 20rem") }}
             <div>
               <h3>Alley Run</h3>
               <p>The Vespa drives forward by itself. Steer around the market stalls, the plants and the other scooters.</p>
@@ -224,7 +223,7 @@
       <p class="soon">Coming soon</p>
       <div>
         <p>A mod by Caroline Rose.</p>
-        <p>Italian Cafe is work in progress. The pictures show the present version, and details can still change.</p>
+        <p>Italian Cafe is work in progress. The pictures and clips show the present version, and details can still change.</p>
         <p>Italian Cafe is an independent fan mod. It has no connection to the makers of PlateUp!, and they do not endorse it. The name PlateUp! belongs to its owner.</p>
         <p class="small">Site contents &copy; 2026 Caroline Rose. All rights reserved.</p>
       </div>

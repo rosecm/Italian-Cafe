@@ -4,15 +4,23 @@ A mod for PlateUp! that moves your restaurant to an Italian piazza.
 
 **Coming soon.** [Visit the site](https://rosecm.github.io/Italian-Cafe/).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="website/assets/img/hero-evening-1280.jpg">
-  <img src="website/assets/img/hero-day-1280.jpg" width="100%" alt="A rider on a scooter on the cobblestones of the piazza">
-</picture>
-
-<img src="website/assets/img/ride-split-1280.jpg" width="100%" alt="The split screen: the restaurant on the left, and a Vespa in the old town on the right">
+<a href="https://rosecm.github.io/Italian-Cafe/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/hero-day-1280.jpg">
+  <img src="website/assets/clips/hero-day.webp" width="100%" alt="A rider on a red Vespa drives past the fountain of the piazza">
+</picture></a>
 
 <p align="center">
-  <img src="website/assets/img/patio-day-610.jpg" width="32%" alt="Guests at tables with parasols on the patio">
-  <img src="website/assets/img/patio-evening-610.jpg" width="32%" alt="The same tables in the evening, with candles and lamps">
-  <img src="website/assets/img/ride-alley-596.jpg" width="32%" alt="A Vespa between market stalls in a narrow street">
+  <a href="https://rosecm.github.io/Italian-Cafe/#takeout"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/pickup-1200.jpg">
+    <img src="website/assets/clips/pickup.webp" width="69%" alt="A chef puts tiramisu on the counter of the pickup window, and a rider on a red scooter comes for it">
+  </picture></a>
+  <a href="https://rosecm.github.io/Italian-Cafe/#deliveries"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/ride-alley-640.jpg">
+    <img src="website/assets/clips/ride-alley.webp" width="28.75%" alt="A Vespa drives between market stalls in a narrow street">
+  </picture></a>
 </p>
+
+<a href="https://rosecm.github.io/Italian-Cafe/#deliveries"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/ride-split-1280.jpg">
+  <img src="website/assets/clips/ride-split.webp" width="100%" alt="The split screen: the restaurant on the left, and a Vespa in the old town on the right">
+</picture></a>

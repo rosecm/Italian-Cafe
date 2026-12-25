@@ -219,11 +219,16 @@ main:focus {
   text-decoration: none;
 }
 
+.fascia nav {
+  margin-right: auto;
+}
+
 .fascia a:hover {
   text-decoration: underline;
 }
 
-.time-switch {
+.time-switch,
+.clip-switch {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -236,11 +241,13 @@ main:focus {
   cursor: pointer;
 }
 
-.time-switch[hidden] {
+.time-switch[hidden],
+.clip-switch[hidden] {
   display: none;
 }
 
-.time-switch:hover .label {
+.time-switch:hover .label,
+.clip-switch:hover .label {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -264,6 +271,22 @@ main:focus {
   display: block;
 }
 
+.clip-switch svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: currentcolor;
+}
+
+.clip-switch .to-pause,
+.clip-switch.is-playing .to-play {
+  display: none;
+}
+
+.clip-switch.is-playing .to-pause {
+  display: block;
+}
+
 .time-switch.plate {
   margin-top: 1.5rem;
   padding: 0.6rem 1.25rem;
@@ -273,7 +296,17 @@ main:focus {
 
 @media (max-width: 40rem) {
   .fascia {
-    font-size: 0.9375rem;
+    gap: 0;
+    padding-inline: 0.5rem 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .fascia a {
+    padding-inline: 0.2rem;
+  }
+
+  .fascia button {
+    padding-inline: 0.6rem;
   }
 
   .fascia .label {
@@ -284,6 +317,25 @@ main:focus {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* A clip. Its picture stays below the video, so the page does not jump and the picture shows until the video plays. */
+
+.clip {
+  position: relative;
+}
+
+.clip video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.clip video.is-shown {
+  visibility: visible;
 }
 
 /* The awning. Its valance has the name of the mod, with one letter on each flap. */
@@ -359,10 +411,15 @@ main:focus {
   }
 }
 
+.view .clip,
 .view img {
   position: absolute;
   inset: 0;
   height: 100%;
+}
+
+.view img,
+.view video {
   object-fit: cover;
   object-position: 50% 78%;
 }
@@ -532,27 +589,36 @@ main:focus {
   }
 }
 
-/* The three steps of a takeout order */
+/* The clip of a takeout order and its three steps */
 
-.strip {
+.pickup {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
   margin-top: clamp(2rem, 5vw, 3.5rem);
 }
 
-.strip p {
-  margin-top: 0.75rem;
-  max-width: 24em;
+.pickup ol {
+  display: grid;
+  gap: 1rem;
+  counter-reset: step;
 }
 
-@media (min-width: 48rem) {
-  .strip {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-  }
+.pickup li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: baseline;
+  counter-increment: step;
+}
 
-  .strip p {
-    padding-right: 1.5rem;
+.pickup li::before {
+  content: counter(step);
+  font: 400 1.75rem/1 "Caprasimo", "Cooper Black", Georgia, serif;
+}
+
+@media (min-width: 56rem) {
+  .pickup {
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
   }
 }
 

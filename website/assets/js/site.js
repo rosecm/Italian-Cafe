@@ -1,4 +1,4 @@
-// The switch between the day look and the evening look of the page.
+// The switch between the day look and the evening look of the page, and the clips.
 const root = document.documentElement;
 const prefersEvening = matchMedia("(prefers-color-scheme: dark)");
 const prefersLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,12 +25,74 @@ function loadVisiblePictures() {
   return Promise.race([loaded, new Promise((resolve) => setTimeout(resolve, 1500))]);
 }
 
+const clips = [...document.querySelectorAll(".clip video")];
+const clipSwitch = document.querySelector(".clip-switch");
+const clipsOnScreen = new Set();
+const startedClips = new Set();
+let clipChoice = null;
+
+// The clips do not start by themselves when the visitor wants less motion or less data.
+const isPlaying = () => (clipChoice ? clipChoice === "play" : !prefersLessMotion.matches && !navigator.connection?.saveData);
+const fitsTime = (video) => !video.dataset.time || video.dataset.time === (isEvening() ? "evening" : "day");
+
+function refreshClips() {
+  for (const video of clips) {
+    if (isPlaying() && fitsTime(video) && clipsOnScreen.has(video)) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+    video.classList.toggle("is-shown", fitsTime(video) && startedClips.has(video));
+  }
+  clipSwitch.classList.toggle("is-playing", isPlaying());
+  clipSwitch.querySelector(".label").textContent = isPlaying() ? "Pause the clips" : "Play the clips";
+}
+
+// The pictures and the text of the first screen are more important, so the clips wait until the page is complete.
+function watchClips() {
+  const near = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && isPlaying() && fitsTime(target)) {
+        target.preload = "auto";
+      }
+    }
+  }, { rootMargin: "50% 0px" });
+  const onScreen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      clipsOnScreen[isIntersecting ? "add" : "delete"](target);
+    }
+    refreshClips();
+  }, { threshold: 0.25 });
+  for (const video of clips) {
+    video.addEventListener("playing", () => {
+      startedClips.add(video);
+      refreshClips();
+    });
+    near.observe(video);
+    onScreen.observe(video);
+  }
+  clipSwitch.hidden = false;
+  refreshClips();
+}
+
+clipSwitch.addEventListener("click", () => {
+  clipChoice = isPlaying() ? "pause" : "play";
+  refreshClips();
+});
+prefersLessMotion.addEventListener("change", refreshClips);
+if (document.readyState === "complete") {
+  watchClips();
+} else {
+  addEventListener("load", watchClips);
+}
+
 function changeTime() {
   root.dataset.time = isEvening() ? "day" : "evening";
   for (const source of eveningSources) {
-    source.media = isEvening() ? "all" : "not all";
+    source.media = isEvening() ? source.dataset.evening : "not all";
   }
   showLabels();
+  refreshClips();
   return loadVisiblePictures();
 }
 
@@ -44,5 +106,8 @@ for (const button of switches) {
   });
 }
 
-prefersEvening.addEventListener("change", showLabels);
+prefersEvening.addEventListener("change", () => {
+  showLabels();
+  refreshClips();
+});
 showLabels();
