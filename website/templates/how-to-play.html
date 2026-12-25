@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "media.html" import awning %}
+{% from "media.html" import awning, clip %}
 {% set title = "How to play Italian Cafe" %}
 {% set moving = "steps" %}
 {% set things = recipes.things %}
@@ -10,7 +10,7 @@
 {%- endmacro %}
 
 {% macro verb(name) -%}
-<b class="verb {{ name }}">{{ {"grab": "Grab", "act": "Act", "wait": "Wait"}[name] }}</b>
+<b class="verb {{ name }}">{{ {"grab": "Grab", "act": "Act", "wait": "Wait", "steer": "Steer"}[name] }}</b>
 {%- endmacro %}
 
 {% macro ring(seconds) -%}
@@ -48,11 +48,31 @@
 </li>
 {%- endmacro %}
 
+{# The stick of the controller. The arrows show where the player pushes it. #}
+{% macro stick(ways) -%}
+<svg class="stick {{ ways }}" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="23"/>
+{%- for angle in {"up": [0], "sides": [-90, 90], "down": [180], "all": [0, 90, 180, 270]}[ways] %}<path transform="rotate({{ angle }})" d="M0-20.5l5 6.5h-10Z"/>{% endfor %}<circle class="knob" r="8.5"/></svg>
+{%- endmacro %}
+
+{# One step of a ride, with a clip from the game. #}
+{% macro ride_step(step) -%}
+<li class="ride-step">
+  <p>{{ verb(step.do) }} {{ step.text }}</p>
+  <div>
+    {{ clip(step.clip, step.alt, "(max-width: 48rem) 88vw, 22rem") | indent(4) }}
+{% if step.stick is defined %}
+    {{ stick(step.stick) }}
+{% endif %}
+  </div>
+</li>
+{%- endmacro %}
+
 {% block links %}
         <li><a href="{{ root }}">Home</a></li>
 {% for group in recipes.groups %}
         <li><a href="#{{ group.id }}">{{ group.title }}</a></li>
 {% endfor %}
+        <li><a href="#driving">Driving</a></li>
 {% endblock %}
 
 {% block head %}
@@ -125,4 +145,34 @@
       </div>
     </section>
 {% endfor %}
+
+{% set driving = recipes.driving %}
+    <section class="wall travertine group" id="driving" aria-labelledby="driving-title">
+      <div class="inner">
+        <div class="split">
+          <h2 id="driving-title">Driving</h2>
+          <p>{{ driving.intro }}</p>
+        </div>
+{% for lesson in driving.lessons %}
+        <article class="recipe">
+          <header>
+            {{ stick("all") if lesson.look == "stick" else thing("vespa", lesson.look) }}
+            <div>
+              <h3>{{ lesson.name }}</h3>
+              <ul>
+{% for fact in lesson.facts %}
+                <li>{{ fact }}</li>
+{% endfor %}
+              </ul>
+            </div>
+          </header>
+          <ol class="steps">
+{% for item in lesson.steps %}
+            {{ ride_step(item) | indent(12) }}
+{% endfor %}
+          </ol>
+        </article>
+{% endfor %}
+      </div>
+    </section>
 {% endblock %}

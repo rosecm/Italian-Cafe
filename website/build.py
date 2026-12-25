@@ -33,7 +33,8 @@ PAGES = {
         "A mod for PlateUp! that moves your restaurant to an Italian piazza, with tables outside, "
         "takeout and deliveries by Vespa. Coming soon.")),
     "how-to-play/": ("how-to-play.html", (
-        "See how to make the dishes of Italian Cafe, a mod for PlateUp!, step by step with moving pictures.")),
+        "See how to make the dishes of Italian Cafe, a mod for PlateUp!, and how to ride the Vespa, "
+        "step by step with moving pictures.")),
 }
 
 # The parts of a recipe step that "recipes.json" can leave out.
@@ -92,7 +93,7 @@ def list_recipes(folder, root):
         for recipe in group["recipes"]:
             recipe["steps"] = [STEP | step for step in recipe["steps"]]
             recipe.setdefault("tips", [])
-    return {"things": things, "groups": data["groups"]}
+    return {**data, "things": things}
 
 
 def webp_size(path):

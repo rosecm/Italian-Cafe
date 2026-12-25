@@ -101,6 +101,7 @@
     "silpat-stand": {"name": "Silpat Stand", "source": "appliance-cafe-silpat-stand"},
     "steamer": {"name": "Milk Steamer", "source": "appliance-cafe-milk-steamer"},
     "steam-wand": {"name": "Commercial Steam Wand", "source": "appliance-cafe-commercial-steam-wand"},
+    "vespa": {"name": "Vespa", "source": "appliance-vespa"},
     "sink": {"name": "Sink", "source": "appliance-sink-start"},
     "churner": {"name": "Gelato Churner", "source": "appliance-cafe-gelato-churner"},
     "commercial-churner": {"name": "Commercial Churner", "source": "appliance-cafe-commercial-churner"},
@@ -333,5 +334,41 @@
         {"from": "fridge", "to": "blast-chiller", "text": "Chills a gelato in 3.3 seconds in place of 6.7"}
       ]
     }
-  ]
+  ],
+  "driving": {
+    "intro": "Take an order to a client in the old town, while the others keep cooking.",
+    "lessons": [
+      {
+        "name": "A delivery",
+        "look": "parked",
+        "facts": ["Setting: Piazza Consegna", "Two or more players on the same computer", "A client waits for 2 minutes on day 1, and less on later days", "The tip is at least 3 coins, and a fast ride adds up to 5 more", "If you miss an order, you lose only the payment"],
+        "steps": [
+          {"do": "act", "clip": "drive-start", "text": "Carry the finished dish to the Vespa, and press Act.", "alt": "A chef carries a plate of tiramisu to the red Vespa in front of the cafe"},
+          {"do": "steer", "clip": "drive-find", "text": "Ride to the marked house. The gold arrow shows the way.", "alt": "The Vespa in the old town, with a minimap and a gold arrow"},
+          {"do": "act", "clip": "drive-tip", "text": "Stop in the gold circle, and give the dish to the client.", "alt": "The Vespa stops in a gold circle in front of a house, and the price and the tip appear"},
+          {"do": "act", "clip": "drive-back", "text": "Ride back, and get off at the cafe with the dirty plate.", "alt": "The chef stands beside the parked Vespa with a dirty plate"}
+        ]
+      },
+      {
+        "name": "Steering",
+        "look": "stick",
+        "facts": ["The camera follows the Vespa and turns with it", "The mod settings also have a camera that always looks north", "Each day has a new town"],
+        "steps": [
+          {"do": "steer", "stick": "up", "clip": "drive-straight", "text": "Push up to ride straight on.", "alt": "The Vespa rides along a street, seen from behind"},
+          {"do": "steer", "stick": "sides", "clip": "drive-turn", "text": "Push left or right to turn into the next street.", "alt": "The Vespa turns right at a corner, and the view turns with it"},
+          {"do": "steer", "stick": "down", "clip": "drive-around", "text": "Push down to turn around.", "alt": "The Vespa turns around in a street"}
+        ]
+      },
+      {
+        "name": "Slides and traffic",
+        "look": "sliding",
+        "facts": ["A boost makes you faster for about one second", "The handbrake needs some speed"],
+        "steps": [
+          {"do": "grab", "clip": "drive-slide", "text": "Hold Grab in a corner to slide. A clean slide gives you a boost.", "alt": "The Vespa slides around a corner with dust behind its rear wheel, and then goes faster"},
+          {"do": "steer", "clip": "drive-near", "text": "Pass very close to a moving scooter or van. This gives you a boost too.", "alt": "The Vespa passes close to a white scooter and then goes faster"},
+          {"do": "steer", "clip": "drive-hit", "text": "Do not hit them. A hit stops you for a moment, and you lose time.", "alt": "The Vespa hits a scooter that comes from the front, and stops"}
+        ]
+      }
+    ]
+  }
 }

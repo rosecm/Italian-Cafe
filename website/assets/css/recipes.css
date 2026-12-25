@@ -12,6 +12,35 @@
   }
 }
 
+/* On a small screen, the menu has one row and moves to the side. */
+@media (max-width: 49rem) {
+  .fascia nav {
+    min-width: 0;
+  }
+
+  .fascia ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 1.5rem;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to left, transparent, #000 1.5rem);
+  }
+
+  .fascia ul a:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+@media (min-width: 49rem) and (max-width: 56rem) {
+  .fascia {
+    font-size: 1rem;
+  }
+
+  .fascia a {
+    padding-inline: 0.35rem;
+  }
+}
+
 /* The three moves */
 
 .awning + .start {
@@ -50,6 +79,7 @@
   font-weight: 400;
 }
 
+.steer { background: #6b3f1c; }
 .grab { background: #2c5a47; }
 .act { background: #a43c23; }
 .wait { background: #2b4c92; }
@@ -102,11 +132,10 @@
   counter-reset: step;
 }
 
-.step {
+.step,
+.ride-step {
   position: relative;
   display: grid;
-  grid-template: "in scene" 1fr "text text" auto / 2fr 3fr;
-  gap: 0.5rem;
   padding: 1.2rem;
   background: var(--tile);
   color: var(--on-light);
@@ -116,7 +145,13 @@
   counter-increment: step;
 }
 
-.step::before {
+.step {
+  grid-template: "in scene" 1fr "text text" auto / 2fr 3fr;
+  gap: 0.5rem;
+}
+
+.step::before,
+.ride-step::before {
   content: counter(step);
   position: absolute;
   inset: 0 auto auto 0;
@@ -131,6 +166,10 @@
 
 .step p {
   grid-area: text;
+}
+
+.step p,
+.ride-step p {
   font-size: 1.0625rem;
   line-height: 1.4;
 }
@@ -323,6 +362,95 @@
   .steps:has(> :last-child:nth-child(4)) {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   }
+}
+
+/* A step of a ride. Its clip shows the minimap and the tip at the top, so the text comes before the clip. */
+
+.ride-step {
+  grid-template-rows: 1fr auto;
+  gap: 0.9rem;
+  padding-top: 0.95rem;
+}
+
+.steps:has(.ride-step) {
+  align-self: start;
+}
+
+/* The first line starts beside the number. */
+.ride-step p::before {
+  content: "";
+  float: left;
+  width: 1.6rem;
+  height: 1.5rem;
+}
+
+.ride-step > div {
+  position: relative;
+  margin: 0 -0.5rem -0.5rem;
+}
+
+.ride-step img {
+  display: block;
+  width: 100%;
+}
+
+.stick {
+  width: 4rem;
+  fill: var(--ink);
+}
+
+.stick circle:first-child {
+  fill: #f8f1df;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.stick .knob {
+  fill: #a43c23;
+}
+
+.stick.up .knob { translate: 0 -6px; }
+.stick.sides .knob { translate: 6px; }
+.stick.down .knob { translate: 0 6px; }
+
+.ride-step .stick {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+}
+
+/* The gold arrow of this clip goes to the left corner. */
+.ride-step .stick.down {
+  right: 0.6rem;
+  left: auto;
+}
+
+.recipe header .stick {
+  width: 6rem;
+}
+
+.recipe header .sliding {
+  rotate: -16deg;
+}
+
+/* The stick moves while the clips play. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-moving .ride-step .knob {
+    animation: push 2.4s ease-in-out infinite;
+  }
+
+  .is-moving .ride-step .sides .knob {
+    animation: push-sides 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes push {
+  0%, 25%, 100% { translate: 0; }
+}
+
+@keyframes push-sides {
+  0%, 45%, 55%, 100% { translate: 0; }
+  15%, 35% { translate: -6px; }
 }
 
 .tips {
