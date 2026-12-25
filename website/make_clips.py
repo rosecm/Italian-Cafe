@@ -13,6 +13,7 @@ A clip can have a "cut": the script removes these seconds, because nothing happe
 Each clip has no sound. It gets a WebM file (AV1) for each width, and one MP4 file (H.264) for other browsers.
 A clip with a "preview" also gets a small animated WebP for the README.
 The first frame goes to the folder "captures". Then make_pictures.py makes the still picture of the clip from it.
+With "still": "last", this is the last frame. Use it when the end of the clip shows more than the start.
 """
 import json
 import subprocess
@@ -59,7 +60,8 @@ def make(name, spec):
         command = [imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y", *source, "-frames:v", frames, "-vf", filters]
         subprocess.run(list(map(str, [*command, *arguments])), check=True)
 
-    with Image.open(pictures[first]) as picture:
+    still = first + round(spec["seconds"] * RATE) - 1 if spec.get("still") == "last" else first
+    with Image.open(pictures[still]) as picture:
         picture.convert("RGB").crop(spec["crop"]).save(CAPTURES / f"{name}.png")
 
     OUTPUT.mkdir(exist_ok=True)

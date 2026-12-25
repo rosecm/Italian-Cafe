@@ -3,9 +3,10 @@
   "hero-day-phone": {"source": "hero-day-south", "start": 0, "seconds": 8.5, "cut": [1.2, 4], "crop": [470, 290, 1670, 1440], "widths": [720], "av1": 35, "h264": 26},
   "hero-evening": {"source": "hero-evening-south", "start": 0, "seconds": 8.5, "cut": [1.2, 4], "crop": [0, 290, 2560, 1440], "widths": [1600], "av1": 35, "h264": 26},
   "hero-evening-phone": {"source": "hero-evening-south", "start": 0, "seconds": 8.5, "cut": [1.2, 4], "crop": [470, 290, 1670, 1440], "widths": [720], "av1": 35, "h264": 26},
+  "patio-day": {"source": "patio-day-south", "start": 6.4, "seconds": 7.6, "crop": [440, 220, 2000, 1440], "still": "last", "widths": [640, 1120], "preview": 440, "webp": 32},
+  "patio-evening": {"source": "patio-evening-south", "start": 3.3, "seconds": 7.8, "crop": [440, 220, 2000, 1440], "still": "last", "widths": [640, 1120]},
   "pickup": {"source": "takeout-window", "start": 0.6, "seconds": 6.2, "crop": [60, 90, 1900, 1240], "widths": [640, 1200], "preview": 480},
-  "ride-split": {"source": "ride-game", "start": 3.3, "seconds": 6.7, "crop": [0, 147, 2560, 1349], "widths": [720, 1440], "preview": 560, "webp": 30},
+  "ride-split": {"source": "ride-game", "start": 3.1, "seconds": 7, "crop": [0, 147, 2560, 1349], "widths": [720, 1440], "preview": 560, "webp": 30},
   "ride-free": {"source": "slide1-game", "start": 1.57, "seconds": 4, "crop": [1748, 161, 2543, 1353], "widths": [560]},
-  "ride-alley": {"source": "alley1-game", "start": 3.8, "seconds": 5.4, "crop": [1748, 161, 2543, 1353], "widths": [480], "av1": 45, "h264": 31, "preview": 280, "webp": 30},
   "slices": {"source": "slices-high", "start": 2.2, "seconds": 5.3, "crop": [80, 400, 2480, 1440], "widths": [720, 1440]}
 }

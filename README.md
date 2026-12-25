@@ -4,23 +4,23 @@ A mod for PlateUp! that moves your restaurant to an Italian piazza.
 
 **Coming soon.** [Visit the site](https://rosecm.github.io/Italian-Cafe/).
 
-<a href="https://rosecm.github.io/Italian-Cafe/"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/hero-day-1280.jpg">
-  <img src="website/assets/clips/hero-day.webp" width="100%" alt="A rider on a red Vespa drives past the fountain of the piazza">
-</picture></a>
+<p>
+  <a href="https://rosecm.github.io/Italian-Cafe/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/hero-day-1280.jpg">
+    <img src="website/assets/clips/hero-day.webp" width="100%" alt="A rider on a red Vespa drives past the fountain of the piazza"></picture></a>
+</p>
 
 <p align="center">
   <a href="https://rosecm.github.io/Italian-Cafe/#takeout"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/pickup-1200.jpg">
-    <img src="website/assets/clips/pickup.webp" width="69%" alt="A chef puts tiramisu on the counter of the pickup window, and a rider on a red scooter comes for it">
-  </picture></a>
-  <a href="https://rosecm.github.io/Italian-Cafe/#deliveries"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/ride-alley-640.jpg">
-    <img src="website/assets/clips/ride-alley.webp" width="28.75%" alt="A Vespa drives between market stalls in a narrow street">
-  </picture></a>
+    <img src="website/assets/clips/pickup.webp" width="54.6%" alt="A chef puts tiramisu on the counter of the pickup window, and a rider on a red scooter comes for it"></picture></a>
+  <a href="https://rosecm.github.io/Italian-Cafe/#tables"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/patio-day-1120.jpg">
+    <img src="website/assets/clips/patio-day.webp" width="43.6%" alt="Guests walk to the tables of the patio, and a parasol opens above each table"></picture></a>
 </p>
 
-<a href="https://rosecm.github.io/Italian-Cafe/#deliveries"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/ride-split-1280.jpg">
-  <img src="website/assets/clips/ride-split.webp" width="100%" alt="The split screen: the restaurant on the left, and a Vespa in the old town on the right">
-</picture></a>
+<p>
+  <a href="https://rosecm.github.io/Italian-Cafe/#deliveries"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/ride-split-1280.jpg">
+    <img src="website/assets/clips/ride-split.webp" width="100%" alt="The split screen: the restaurant on the left, and a Vespa in the old town on the right"></picture></a>
+</p>
