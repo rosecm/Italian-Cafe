@@ -5,7 +5,7 @@
   "hero-evening-phone": {"widths": [780, 1170]},
   "piazza-day": {"crop": [0, 85, 2150, 775], "widths": [960, 1440, 2150]},
   "piazza-evening": {"crop": [0, 85, 2150, 775], "widths": [960, 1440, 2150]},
-  "patio-day": {"crop": [30, 95, 640, 1010], "widths": [400, 610]},
+  "patio-day": {"widths": [640, 1120]},
   "patio-evening": {"crop": [30, 95, 640, 1010], "widths": [400, 610]},
   "pickup": {"widths": [640, 1200]},
   "ride-split": {"widths": [640, 1280, 1920]},

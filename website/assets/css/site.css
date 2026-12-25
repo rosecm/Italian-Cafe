@@ -560,10 +560,10 @@ main:focus {
 }
 
 .window {
-  --leaf: clamp(1.75rem, 8vw, 6.5rem);
+  --leaf: clamp(1.25rem, 5vw, 5rem);
   justify-self: center;
   position: relative;
-  width: min(100% - 2 * var(--leaf), 25rem);
+  width: min(100% - 2 * var(--leaf), 40rem);
   border: 0.7rem solid var(--frame);
   border-bottom-width: 1.3rem;
 }

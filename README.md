@@ -12,11 +12,11 @@ A mod for PlateUp! that moves your restaurant to an Italian piazza.
 <p align="center">
   <a href="https://rosecm.github.io/Italian-Cafe/#takeout"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/pickup-1200.jpg">
-    <img src="website/assets/clips/pickup.webp" width="69%" alt="A chef puts tiramisu on the counter of the pickup window, and a rider on a red scooter comes for it">
+    <img src="website/assets/clips/pickup.webp" width="54.6%" alt="A chef puts tiramisu on the counter of the pickup window, and a rider on a red scooter comes for it">
   </picture></a>
-  <a href="https://rosecm.github.io/Italian-Cafe/#deliveries"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/ride-alley-640.jpg">
-    <img src="website/assets/clips/ride-alley.webp" width="28.75%" alt="A Vespa drives between market stalls in a narrow street">
+  <a href="https://rosecm.github.io/Italian-Cafe/#tables"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="website/assets/img/patio-day-1120.jpg">
+    <img src="website/assets/clips/patio-day.webp" width="43.6%" alt="Guests walk to the tables of the patio, and a parasol opens above each table">
   </picture></a>
 </p>
 
