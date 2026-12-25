@@ -11,8 +11,9 @@
   "ride-split": {"widths": [640, 1280, 1920]},
   "ride-free": {"widths": [400, 640]},
   "ride-alley": {"widths": [400, 640]},
-  "menu-cornetto": {"crop": [700, 340, 1280, 500], "widths": [580]},
-  "menu-tiramisu": {"crop": [20, 336, 1260, 500], "widths": [640, 1240]},
-  "menu-gelato": {"crop": [115, 310, 1190, 430], "widths": [640, 1075]},
-  "menu-coffee": {"crop": [770, 344, 1280, 552], "widths": [510]}
+  "slices": {"widths": [640, 1280, 1920]},
+  "menu-cornetto": {"source": "film/food/food-pastry", "crop": [250, 640, 1250, 960], "widths": [480, 960]},
+  "menu-tiramisu": {"source": "film/food/food-tiramisu", "crop": [1400, 640, 2230, 1000], "widths": [480, 830]},
+  "menu-gelato": {"source": "film/food/food-sorbetto", "crop": [900, 590, 2230, 1010], "widths": [480, 960]},
+  "menu-coffee": {"source": "film/food/food-coffee", "crop": [1400, 600, 2300, 890], "widths": [480, 900]}
 }
