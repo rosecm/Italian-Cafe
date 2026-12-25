@@ -31,7 +31,7 @@ DESCRIPTION = (
 )
 
 # The letters that scripts/check_text.py permits.
-FONT_LETTERS = "".join(map(chr, range(0x20, 0x7F))) + "".join(map(chr, range(0xC0, 0x100)))
+FONT_LETTERS = "".join(map(chr, [*range(0x20, 0x7F), 0xA9, *range(0xC0, 0x100)]))
 
 
 def build_fonts(source, target):
