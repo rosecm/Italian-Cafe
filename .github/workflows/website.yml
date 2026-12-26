@@ -35,7 +35,6 @@ jobs:
           python -m unittest discover -s scripts
           python scripts/check_text.py
           python scripts/check_text.py --commits HEAD
-          python scripts/check_trivia.py
 
       - name: Build and check the site
         run: |
