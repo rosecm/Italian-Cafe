@@ -19,21 +19,26 @@ from urllib.parse import unquote, urlsplit
 
 from fontTools import subset
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup, escape
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = ROOT / "_site"
 
 SITE_URL = "https://rosecm.github.io/Italian-Cafe/"
+REPOSITORY_URL = "https://github.com/rosecm/Italian-Cafe"
+WORKSHOP_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id="
+WORKSHOP_ITEMS = {"mod": "3851898386", "kitchenlib": "2898069883"}
 
 # Each page has its own folder and template. The description is for search engines and link previews.
 PAGES = {
     "": ("index.html", (
         "A mod for PlateUp! that moves your restaurant to an Italian piazza, with tables outside, "
-        "takeout and deliveries by Vespa. Coming soon.")),
+        "takeout and deliveries by Vespa. Free on the Steam Workshop.")),
     "how-to-play/": ("how-to-play.html", (
         "See how to make the dishes of Italian Cafe, a mod for PlateUp!, and how to ride the Vespa, "
         "step by step with moving pictures.")),
+    "changelog/": ("changelog.html", "The changes in each version of Italian Cafe, a mod for PlateUp!"),
 }
 
 # The parts of a recipe step that "recipes.json" can leave out.
@@ -95,6 +100,40 @@ def list_recipes(folder, root):
     return {**data, "things": things}
 
 
+def read_changelog():
+    """Returns the versions of "changelog.md", the newest one first. The file is a copy of CHANGELOG.md of the mod."""
+    releases = []
+    for line in (HERE / "changelog.md").read_text(encoding="utf-8").splitlines():
+        if not line or line == "# Changelog":
+            continue
+        if version := re.fullmatch(r"## \[([\d.]+)\] - (\d{4}-\d\d-\d\d)", line):
+            part = {"title": None, "intro": [], "changes": []}
+            releases.append({"version": version[1], "date": version[2], "groups": [part]})
+        elif line.startswith("### "):
+            part = {"title": line[4:], "intro": [], "changes": []}
+            releases[-1]["groups"].append(part)
+        elif line.startswith("- "):
+            part["changes"].append(format_line(line[2:]))
+        elif line.startswith(("#", "*", " ", "[")):
+            raise ValueError(f"changelog.md has a line that the site cannot show: {line}")
+        else:
+            part["intro"].append(format_line(line))
+    return releases
+
+
+def format_line(line):
+    """Changes bold text and web addresses to HTML."""
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", str(escape(line)))
+    return Markup(re.sub(r"https://[^\s<]*[^\s<.,)]", r'<a href="\g<0>">\g<0></a>', text))
+
+
+def list_addresses(version):
+    """Returns the addresses outside the site. The ZIP file is in the GitHub release of this version."""
+    return {**{name: WORKSHOP_URL + item for name, item in WORKSHOP_ITEMS.items()},
+            "zip": f"{REPOSITORY_URL}/releases/download/v{version}/ItalianCafe-v{version}.zip",
+            "feedback": f"{REPOSITORY_URL}/issues"}
+
+
 def webp_size(path):
     """Reads the size from a WebP file with transparent parts. Such a file starts with a "VP8X" block."""
     data = path.read_bytes()
@@ -140,9 +179,11 @@ def render(output, template, root, **values):
         loader=FileSystemLoader(HERE / "templates"), undefined=StrictUndefined, autoescape=True,
         trim_blocks=True, lstrip_blocks=True)
     images = HERE / "assets" / "img"
+    releases = read_changelog()
     environment.globals.update(
         site_url=SITE_URL, root=root, versioned=versioned, pictures=list_pictures(images, root),
-        clips=list_clips(root), recipes=list_recipes(images / "things", root))
+        clips=list_clips(root), recipes=list_recipes(images / "things", root),
+        releases=releases, version=releases[0]["version"], links=list_addresses(releases[0]["version"]))
     return environment.get_template(template).render(values)
 
 

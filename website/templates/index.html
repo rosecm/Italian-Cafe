@@ -10,6 +10,7 @@
         <li><a href="#deliveries">Deliveries</a></li>
         <li><a href="#menu">Menu</a></li>
         <li class="wide"><a href="how-to-play/">How to play</a></li>
+        <li class="wide"><a href="#install">Install</a></li>
 {% endblock %}
 
 {% block content %}
@@ -24,8 +25,10 @@
           <a class="plate" href="how-to-play/">See how to play</a>
         </div>
         <div class="sign">
-          <strong>Coming soon</strong>
-          <span>This is work in progress. There is no download yet.</span>
+          <strong>Get the mod</strong>
+          <span>Version {{ version }}, free for PlateUp! on Steam</span>
+          <a class="plate" href="{{ links.mod }}">Subscribe on Steam</a>
+          <span><a href="{{ links.zip }}">Download the ZIP</a> or <a href="changelog/">see what is new</a></span>
         </div>
       </div>
     </div>
@@ -43,7 +46,7 @@
         {{ picture("piazza-day", "The restaurant from above, with its kitchen and dining room. A fountain and tables with parasols are on the left, and a row of houses is on the right.", "(max-width: 60rem) 60rem, 100vw", evening="piazza-evening") }}
       </figure>
       <div class="inner">
-        <p class="steps-lead">Three more settings also change how you play. Each one keeps everything from the one before.</p>
+        <p class="steps-lead">Three more settings also change how you play, and all three have the patio. They are experimental, and your <a href="{{ links.feedback }}">feedback</a> is welcome.</p>
       </div>
     </section>
 
@@ -89,7 +92,7 @@
             <h2 id="deliveries-title">Drive the Vespa through the old town</h2>
           </div>
           <div>
-            <p>Take a finished dish to the Vespa at the front door. The screen splits: one player rides, and the others keep cooking.</p>
+            <p>Take a finished dish to the Vespa at the side door. The screen splits: one player rides, and the others keep cooking.</p>
             <p>Find the marked house and collect the price and a tip. A faster ride gets a higher tip. Then bring the dirty plate back.</p>
             <p class="note">Deliveries need two or more players on the same computer.</p>
           </div>
@@ -169,6 +172,32 @@
               <li>Caffe al Limone</li>
               <li>Caffe Shakerato</li>
             </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="wall ochre" id="install" aria-labelledby="install-title">
+      <div class="inner">
+        <h2 id="install-title">Bring the piazza to your kitchen</h2>
+        <div class="install">
+          <section>
+            <h3>On Steam</h3>
+            <ol>
+              <li>Subscribe to <a href="{{ links.kitchenlib }}">KitchenLib</a>. The mod needs it.</li>
+              <li>Subscribe to <a href="{{ links.mod }}">Italian Cafe</a>.</li>
+              <li>Start the game, and choose Tiramisu or a Piazza setting in the lobby.</li>
+            </ol>
+          </section>
+          <section>
+            <h3>By hand</h3>
+            <ol>
+              <li>Subscribe to <a href="{{ links.kitchenlib }}">KitchenLib</a>.</li>
+              <li><a href="{{ links.zip }}">Download the ZIP</a> of version {{ version }}.</li>
+              <li>In Steam, right-click PlateUp! and choose Manage, then Browse local files.</li>
+              <li>Find the folder with PlateUp.exe. Extract the ZIP into its Mods folder, and make this folder if it does not exist.</li>
+            </ol>
+            <p>Do not use the ZIP and the Steam version together. To uninstall, delete the folder ItalianCafe in Mods.</p>
           </section>
         </div>
       </div>

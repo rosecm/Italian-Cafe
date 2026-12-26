@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "media.html" import awning %}
+{% set title = "Changelog of Italian Cafe" %}
+{% set moving = "clips" %}
+
+{% macro show(release) -%}
+<article class="release" id="v{{ release.version }}">
+  <header>
+    <h2>{{ release.version }}</h2>
+    <time datetime="{{ release.date }}">{{ release.date }}</time>
+  </header>
+  <div>
+{% for group in release.groups if group.title or group.intro or group.changes %}
+    <section>
+{% if group.title %}
+      <h3>{{ group.title }}</h3>
+{% endif %}
+{% for text in group.intro %}
+      <p>{{ text }}</p>
+{% endfor %}
+{% if group.changes %}
+      <ul>
+{% for change in group.changes %}
+        <li>{{ change }}</li>
+{% endfor %}
+      </ul>
+{% endif %}
+    </section>
+{% endfor %}
+  </div>
+</article>
+{%- endmacro %}
+
+{% block links %}
+        <li><a href="{{ root }}">Home</a></li>
+        <li><a href="{{ root }}how-to-play/">How to play</a></li>
+        <li><a href="{{ root }}#install">Install</a></li>
+{% endblock %}
+
+{% block content %}
+    {{ awning("Changelog") }}
+    <section class="wall ochre start" aria-label="The newest version">
+      <div class="inner">
+        {{ show(releases[0]) | indent(8) }}
+        <a class="plate" href="{{ links.mod }}">Subscribe on Steam</a>
+        <a class="plate" href="{{ links.zip }}">Download the ZIP</a>
+      </div>
+    </section>
+    <section class="wall kitchen" aria-label="Older versions">
+      <div class="inner">
+{% for release in releases[1:] %}
+        {{ show(release) | indent(8) }}
+{% endfor %}
+      </div>
+    </section>
+{% endblock %}

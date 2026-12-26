@@ -73,7 +73,7 @@ function watchClips() {
     near.observe(video);
     onScreen.observe(video);
   }
-  clipSwitch.hidden = false;
+  clipSwitch.hidden = !clips.length;
   refreshClips();
 }
 

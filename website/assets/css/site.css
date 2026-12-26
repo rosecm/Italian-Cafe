@@ -113,7 +113,7 @@ ol {
 
 h2,
 h3,
-.soon,
+.version,
 .sign strong {
   font-family: "Caprasimo", "Cooper Black", Georgia, serif;
   font-weight: 400;
@@ -510,6 +510,12 @@ a.plate:hover {
   line-height: 1.35;
 }
 
+.sign .plate {
+  margin-block: 1rem 0.5rem;
+  background: var(--cream);
+  color: #2b1610;
+}
+
 @media (min-width: 56rem) {
   .lede {
     grid-template-columns: 1fr minmax(20rem, 26rem);
@@ -769,6 +775,81 @@ a.plate:hover {
   }
 }
 
+/* The two ways to install the mod */
+
+.install {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  margin-top: 2.5rem;
+}
+
+.install ol {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.install li {
+  margin-top: 0.6rem;
+}
+
+.install p {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 56rem) {
+  .install {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The first wall of a page without a picture. The awning hangs in front of it. */
+
+.awning + .start {
+  padding-block: clamp(4rem, 12vw, 12rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* The page with the changes of each version */
+
+.release {
+  display: grid;
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+}
+
+.release + .release {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 0.25rem solid var(--frame);
+}
+
+.release h2 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.release h3 {
+  font-size: 1.35rem;
+}
+
+.release section + section {
+  margin-top: 1.5rem;
+}
+
+.release section ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.release section li,
+.release section p {
+  max-width: 40em;
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 56rem) {
+  .release {
+    grid-template-columns: 14rem 1fr;
+  }
+}
+
 /* The street at the end of the page */
 
 .street .inner {
@@ -776,13 +857,24 @@ a.plate:hover {
   gap: 1.5rem clamp(2rem, 6vw, 6rem);
 }
 
-.soon {
+.version {
   font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
   color: #ffd98a;
 }
 
 .small {
   font-size: 1rem;
+}
+
+.street ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.street li a {
+  display: block;
+  padding-block: 0.5rem;
 }
 
 @media (min-width: 56rem) {

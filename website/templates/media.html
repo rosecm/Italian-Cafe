@@ -40,9 +40,9 @@
 </div>
 {%- endmacro %}
 
-{# The number tile of a house. The number shows the order of the settings, because each one adds to the one before. #}
+{# The number tile of a house, for an experimental setting. #}
 {% macro house(number, setting) -%}
-<p class="house"><span class="house-number">{{ number }}</span> <span>Setting: <strong>{{ setting }}</strong></span></p>
+<p class="house"><span class="house-number">{{ number }}</span> <span>Experimental setting: <strong>{{ setting }}</strong></span></p>
 {%- endmacro %}
 
 {# The awning with one letter on each flap. #}
