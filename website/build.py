@@ -34,7 +34,7 @@ WORKSHOP_ITEMS = {"mod": "3851898386", "kitchenlib": "2898069883"}
 PAGES = {
     "": ("index.html", (
         "A mod for PlateUp! that moves your restaurant to an Italian piazza, with tables outside, "
-        "takeout and deliveries by Vespa. Free on the Steam Workshop.")),
+        "takeout and deliveries by Vespa. Coming soon on the Steam Workshop.")),
     "how-to-play/": ("how-to-play.html", (
         "See how to make the dishes of Italian Cafe, a mod for PlateUp!, and how to ride the Vespa, "
         "step by step with moving pictures.")),

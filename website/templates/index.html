@@ -27,8 +27,8 @@
         <div class="sign">
           <strong>Get the mod</strong>
           <span>Version {{ version }}, free for PlateUp! on Steam</span>
-          <a class="plate" href="{{ links.mod }}">Subscribe on Steam</a>
-          <span><a href="{{ links.zip }}">Download the ZIP</a> or <a href="changelog/">see what is new</a></span>
+          <a class="plate" href="{{ links.zip }}">Download the ZIP</a>
+          <span>Coming soon on the Steam Workshop. For now, <a href="#install">install it by hand</a>, or <a href="changelog/">see what is new</a>.</span>
         </div>
       </div>
     </div>
@@ -182,25 +182,23 @@
         <h2 id="install-title">Bring the piazza to your kitchen</h2>
         <div class="install">
           <section>
-            <h3>On Steam</h3>
-            <ol>
-              <li>Subscribe to <a href="{{ links.kitchenlib }}">KitchenLib</a>. The mod needs it.</li>
-              <li>Subscribe to <a href="{{ links.mod }}">Italian Cafe</a>.</li>
-              <li>Start the game, and choose Tiramisu or a Piazza setting in the lobby.</li>
-            </ol>
-          </section>
-          <section>
             <h3>By hand</h3>
             <ol>
-              <li>Subscribe to <a href="{{ links.kitchenlib }}">KitchenLib</a>.</li>
+              <li>Subscribe to <a href="{{ links.kitchenlib }}">KitchenLib</a> on the Steam Workshop. The mod needs it.</li>
               <li><a href="{{ links.zip }}">Download the ZIP</a> of version {{ version }}.</li>
               <li>In Steam, right-click PlateUp! and choose Manage, then Browse local files.</li>
               <li>Find the folder with PlateUp.exe. Extract the ZIP into its Mods folder, and make this folder if it does not exist.</li>
+              <li>Start the game, and choose Tiramisu or a Piazza setting in the lobby.</li>
             </ol>
-            <p>Do not use the ZIP and the Steam version together. To uninstall, delete the folder ItalianCafe in Mods.</p>
+            <p>To uninstall, delete the folder ItalianCafe in Mods.</p>
             <p class="small" id="check">To check the ZIP, type <code>Get-FileHash</code> and a space in PowerShell, drag the ZIP into the window and press Enter. The hash must match <a href="{{ links.sums }}">SHA256SUMS.txt</a>, and capital letters do not matter.</p>
             <p class="small">To check the DLL, open ItalianCafe\content in Mods, right-click ItalianCafe-Workshop.dll and choose Properties. On the tab Digital Signatures, the signer must be Brandon Castellano. Select the name and choose Details. Windows must say that the signature is OK.</p>
             <p class="small">If a check fails, delete the ZIP and the folder ItalianCafe before you start the game.</p>
+          </section>
+          <section>
+            <h3>On Steam</h3>
+            <p>Coming soon on the Steam Workshop. Until then, you must install the mod by hand.</p>
+            <p>Do not use the ZIP and the Steam version together. Before you subscribe later, delete the folder ItalianCafe in Mods.</p>
           </section>
         </div>
       </div>
