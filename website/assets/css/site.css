@@ -311,6 +311,10 @@ a.plate:hover {
   text-decoration: underline;
 }
 
+.plate + p {
+  margin-top: 1rem;
+}
+
 @media (max-width: 49rem) {
   .fascia {
     gap: 0;
