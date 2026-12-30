@@ -198,6 +198,9 @@
               <li>Find the folder with PlateUp.exe. Extract the ZIP into its Mods folder, and make this folder if it does not exist.</li>
             </ol>
             <p>Do not use the ZIP and the Steam version together. To uninstall, delete the folder ItalianCafe in Mods.</p>
+            <p class="small" id="check">To check the ZIP, type <code>Get-FileHash</code> and a space in PowerShell, drag the ZIP into the window and press Enter. The hash must match <a href="{{ links.sums }}">SHA256SUMS.txt</a>, and capital letters do not matter.</p>
+            <p class="small">To check the DLL, open ItalianCafe\content in Mods, right-click ItalianCafe-Workshop.dll and choose Properties. On the tab Digital Signatures, the signer must be Brandon Castellano. Select the name and choose Details. Windows must say that the signature is OK.</p>
+            <p class="small">If a check fails, delete the ZIP and the folder ItalianCafe before you start the game.</p>
           </section>
         </div>
       </div>

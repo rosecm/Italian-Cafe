@@ -128,9 +128,11 @@ def format_line(line):
 
 
 def list_addresses(version):
-    """Returns the addresses outside the site. The ZIP file is in the GitHub release of this version."""
+    """Returns the addresses outside the site. The ZIP file and its hash are in the GitHub release of this version."""
+    release = f"{REPOSITORY_URL}/releases/download/v{version}"
     return {**{name: WORKSHOP_URL + item for name, item in WORKSHOP_ITEMS.items()},
-            "zip": f"{REPOSITORY_URL}/releases/download/v{version}/ItalianCafe-v{version}.zip",
+            "zip": f"{release}/ItalianCafe-v{version}.zip",
+            "sums": f"{release}/SHA256SUMS.txt",
             "feedback": f"{REPOSITORY_URL}/issues"}
 
 
