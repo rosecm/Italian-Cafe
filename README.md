@@ -4,7 +4,7 @@ A mod for PlateUp! that moves your restaurant to an Italian piazza.
 
 **[Get it on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3851898386)** or [download the ZIP](https://github.com/rosecm/Italian-Cafe/releases/latest). See the [website](https://rosecm.github.io/Italian-Cafe/) and the [changelog](https://rosecm.github.io/Italian-Cafe/changelog/).
 
-The settings with outdoor tables, takeout and Vespa deliveries are experimental. [Feedback](https://github.com/rosecm/Italian-Cafe/issues) is welcome!
+The settings with outdoor tables, takeout and Vespa deliveries are experimental. [Feedback](https://github.com/rosecm/Italian-Cafe/issues) is welcome! For a security problem, see [how to report it in private](SECURITY.md).
 
 <p>
   <a href="https://rosecm.github.io/Italian-Cafe/"><picture>
